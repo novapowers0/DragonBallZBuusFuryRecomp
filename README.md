@@ -185,8 +185,10 @@ output stay **local and are never uploaded**.
 `tools/regression_check.ps1` enables the widescreen mod, runs the game headless
 at 480 px and at 240 px from the same states, and checks that the central strip
 of the wide image matches the native one (the enhancement must be an exact
-superset). It also requires the frame to actually widen. Result for the release
-executable: **57/57 scenes at 0.0000 %**.
+superset). It also requires the frame to actually widen. v0.1.0 was checked the
+same way through the engine's unattended capture: **88 frames from 5 scenarios**
+(the player's own states plus two late-game West City saves, walked with
+scripted input) at **0.0000 %**, all fully static, at both widths.
 
 ## Legal
 

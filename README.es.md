@@ -189,8 +189,11 @@ copyright, las partidas y el output de build quedan **locales y nunca se suben**
 `tools/regression_check.ps1` activa el mod de pantalla ancha, ejecuta el juego
 sin ventana a 480 px y a 240 px desde los mismos estados, y comprueba que la
 franja central de la imagen ancha coincide con la nativa (la mejora debe ser un
-superconjunto exacto). Exige además que el fotograma realmente se ensanche.
-Resultado del ejecutable de release: **57/57 escenas al 0,0000 %**.
+superconjunto exacto). Exige además que el fotograma realmente se ensanche. La
+v0.1.0 se comprobó igual con la captura desatendida del motor: **88 fotogramas
+de 5 escenarios** (los estados del jugador y dos partidas avanzadas en West
+City, recorridas con entradas grabadas) al **0,0000 %**, todo compilado, en los
+dos anchos.
 
 ## Legal
 
