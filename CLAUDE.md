@@ -10,7 +10,7 @@ This game repository defers platform behavior and debugging rules to:
 ## Build target
 
 Initialize both submodules before building. Generated cart code is intentionally
-not committed and must be recreated with `tools/regen.ps1` from a verified
+not committed and must be recreated with the shared engine build entry from a verified
 user-supplied USA ROM. Build with MSYS2 mingw64, CMake, and Ninja. Keep large
 generated translation units at modest parallelism and run compilation at low
 priority.
@@ -100,3 +100,18 @@ priority.
     stays loadable through deserialize_cpu_legacy_v2 / GbaAudio::
     deserialize_legacy_v2 / TIME rebuilt from META (snapshot.cpp). Re-verify
     it against the previous executable after every future version bump.
+    Dec 2026 sync (upstream game v0.0.12, gbarecomp 8f01eb6, recomp-ui
+    8e64092): GPU builds write snapshot v7; v6 (fork v0.0.8) has the same
+    layout and is accepted as kLegacyV6SnapshotVersion. Builds now go through
+    gbarecomp/tools/consumer_build.py (tools/regen.ps1 and make_release.ps1
+    were retired upstream). main.cpp only fills configure_game /
+    prepare_arguments for the shared game_main. The upstream resource-cheat
+    package duplicated the in-game Cheats menu and was dropped; the progress
+    package keeps only features the menu lacks. RAM guard templates are
+    keyed to the primary image; g_runtime_ram_bind_accept_alias lets the
+    accepted alternates bind them (their guarded spans and dependency ranges
+    were checked byte-identical) - without it the Spanish dump runs
+    NOT_STATIC. The engine is GPU-only: headless screenshots fail, so
+    regression uses the unattended capture (--capture-out/--capture-size/
+    --exit-at-frame), as tools/regression_check.ps1 now does. SDL2.dll from
+    MSYS2 is sdl2-compat and needs SDL3.dll beside the exe.

@@ -951,6 +951,48 @@ extern "C" int buus_fury_tilemap_provider(
     return gba::kWsTilemapReplace;
 }
 
+// The status strip (portrait/health/energy) is three priority-1, 8-bit
+// pieces at x=8,40,56, y=8 with contiguous OBJ tiles, but some field scenes
+// allocate it in other OAM slots and at other tiles. Recognize the complete
+// native strip wherever it lives (ported from upstream 444fc42, which fixed
+// the strip tearing apart on the Goku and Gohan roads).
+struct HealthStripPiece {
+    std::uint16_t attr0;
+    std::uint16_t attr1;
+    unsigned tile_offset;
+};
+constexpr std::array<HealthStripPiece, 3> kHealthStrip{{
+    {0x6008u, 0x8008u, 0u},
+    {0x2008u, 0x4028u, 16u},
+    {0x6008u, 0x8038u, 24u},
+}};
+
+bool is_health_strip_piece(const gba::GbaBus* bus, std::uint16_t attr0,
+                           std::uint16_t attr1, unsigned graphic) {
+    if (!bus || (graphic & 0x0C00u) != 0x0400u) return false;
+    const HealthStripPiece* role = nullptr;
+    for (const HealthStripPiece& piece : kHealthStrip)
+        if (piece.attr0 == attr0 && piece.attr1 == attr1) role = &piece;
+    if (!role || (graphic & 0x03FFu) < role->tile_offset) return false;
+    const unsigned first_graphic = graphic - role->tile_offset;
+    const auto read16 = [](const std::uint8_t* p) {
+        return static_cast<unsigned>(p[0]) | (static_cast<unsigned>(p[1]) << 8);
+    };
+    const std::uint8_t* oam = bus->oam_ptr();
+    unsigned present = 0;
+    for (unsigned slot = 0; slot < 128; ++slot) {
+        const std::uint8_t* entry = oam + slot * 8;
+        for (std::size_t i = 0; i < kHealthStrip.size(); ++i) {
+            const HealthStripPiece& piece = kHealthStrip[i];
+            if (read16(entry) == piece.attr0 && read16(entry + 2) == piece.attr1 &&
+                (read16(entry + 4) & 0x0FFFu) == first_graphic + piece.tile_offset)
+                present |= 1u << i;
+        }
+        if (present == (1u << kHealthStrip.size()) - 1u) return true;
+    }
+    return false;
+}
+
 extern "C" int buus_fury_obj_x_provider(
     int oam_index, std::uint16_t attr0, std::uint16_t attr1,
     std::uint16_t attr2, int* out_x) {
@@ -980,6 +1022,11 @@ extern "C" int buus_fury_obj_x_provider(
     // margin here lands the group at output x = native x (the true screen
     // edge). At native width g_ws_extra_left is 0 and every coordinate stays
     // byte-for-byte native.
+    if (x < 96 && y < 32 &&
+        is_health_strip_piece(bus, attr0, attr1, attr2 & 0x0FFFu)) {
+        *out_x = x - static_cast<int>(g_ws_extra_left);
+        return 1;
+    }
     if (oam_index >= 0 && oam_index <= 2 && x < 96 && y < 32) {
         const unsigned tile = attr2 & 0x3FFu;
         const unsigned priority = (attr2 >> 10) & 3u;

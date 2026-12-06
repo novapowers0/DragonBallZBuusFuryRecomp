@@ -1,15 +1,10 @@
-#include <cstdio>
+#include <cstdint>
 #include <cstdlib>
-#include <cstring>
 #include <string>
 #include <vector>
 
+#include "game_entry.h"
 #include "buus_fury_extended_view.h"
-#include "runtime.h"
-
-#if defined(GBAGAME_RECOMP_UI)
-#include "game_launcher_boot.h"
-#endif
 
 namespace {
 
@@ -205,24 +200,11 @@ const gbarecomp::GbaEditField kEditFields[] = {
      0x030010CAu, 16, 0, 65535, 1},
 };
 
-void print_usage() {
-    std::printf(
-        "DragonBallZBuusFuryRecomp [--bios <path>] [--rom <path>] "
-        "[game.toml]\n");
-}
-
-}  // namespace
-
-int main(int argc, char** argv) {
-    for (int i = 1; i < argc; ++i) {
-        if (std::strcmp(argv[i], "--help") == 0 ||
-            std::strcmp(argv[i], "-h") == 0) {
-            print_usage();
-            return 0;
-        }
-    }
-
-    gbarecomp::RunOptions opts;
+void configure_game(gbarecomp::RunOptions& opts, bool mobile) {
+    (void)mobile;
+#if defined(GBARECOMP_GAME_VERSION)
+    opts.launcher_game_version = GBARECOMP_GAME_VERSION;
+#endif
     opts.builtin_game_name = "Dragon Ball Z: Buu's Fury";
     // Accepted USA dumps of the same retail cart (BG3E, rev 0). The primary is
     // the GoodTools / RetroAchievements dump ("Dragon Ball Z - Buu's Fury (U)
@@ -291,34 +273,29 @@ int main(int argc, char** argv) {
     opts.expose_editor = true;
     opts.edit_fields = kEditFields;
     opts.edit_field_count = sizeof(kEditFields) / sizeof(kEditFields[0]);
+}
 
-    std::vector<std::string> args(argv, argv + argc);
-
-#if defined(GBAGAME_RECOMP_UI)
-    if (game_launcher_preboot(args, opts)) return 0;
-#endif
-
-    // Fast start: skip the GBA boot logo/chime by default. This is a
-    // presentation choice only — the recompiled BIOS stays linked and still
-    // services IRQs and SWIs, so no guest semantics change. An explicit
-    // --bios-skip-intro/--no-bios-skip-intro flag or GBARECOMP_BIOS_SKIP_INTRO
-    // in the environment restores the authentic intro.
-    bool intro_choice_given = false;
+// Fast start: skip the GBA boot logo/chime by default. This is a presentation
+// choice only, so no guest semantics change. An explicit
+// --bios-skip-intro/--no-bios-skip-intro flag or GBARECOMP_BIOS_SKIP_INTRO in
+// the environment restores the authentic intro.
+int prepare_arguments(std::vector<std::string>& args, gbarecomp::RunOptions&,
+                      bool) {
     for (const std::string& a : args) {
         if (a == "--bios-skip-intro" || a == "--no-bios-skip-intro" ||
             a == "--bios-hle" || a == "--no-bios-hle" ||
-            a == "--bios-hle-keep-intro") {
-            intro_choice_given = true;
-            break;
-        }
+            a == "--bios-hle-keep-intro")
+            return -1;
     }
-    if (!intro_choice_given &&
-        std::getenv("GBARECOMP_BIOS_SKIP_INTRO") == nullptr) {
+    if (std::getenv("GBARECOMP_BIOS_SKIP_INTRO") == nullptr)
         args.emplace_back("--bios-skip-intro");
-    }
-
-    std::vector<char*> av;
-    av.reserve(args.size());
-    for (std::string& arg : args) av.push_back(arg.data());
-    return gbarecomp::run_game(static_cast<int>(av.size()), av.data(), opts);
+    return -1;
 }
+
+}  // namespace
+
+namespace gbarecomp {
+GameEntry game_entry() {
+    return {configure_game, prepare_arguments};
+}
+}  // namespace gbarecomp

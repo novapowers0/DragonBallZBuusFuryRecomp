@@ -12,7 +12,7 @@ original ARM code is statically recompiled and linked into a standalone
 executable with its own launcher and mod system. It is a real port, not an
 emulator.
 
-[![Version](https://img.shields.io/badge/version-v0.0.8-blue?style=flat-square)](../../releases)
+[![Version](https://img.shields.io/badge/version-v0.1.0-blue?style=flat-square)](../../releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=flat-square)](../../releases)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-lightgrey?style=flat-square)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/novapowers0/DragonBallZBuusFuryRecomp?style=flat-square&color=yellow)](https://github.com/novapowers0/DragonBallZBuusFuryRecomp)
@@ -25,7 +25,7 @@ emulator.
 | **Platform** | Windows x64 |
 | **Engine** | Game Boy Advance (gbarecomp) |
 | **Genre** | Action RPG |
-| **Version** | v0.0.8 (preview) |
+| **Version** | v0.1.0 (preview) |
 
 Copyright (c) 2026 **NovaPowers**. Released under the PolyForm Noncommercial
 License 1.0.0 (see [`LICENSE`](LICENSE)).
@@ -36,42 +36,41 @@ License 1.0.0 (see [`LICENSE`](LICENSE)).
 
 ---
 
-## What's new (v0.0.8)
+## What's new (v0.1.0 · NovaPowers Edition)
 
-**Fixes**
-- **Fusing no longer closes the game**: about 220 skill routines used by
-  Gotenks/Gogeta (and the item menu) were missing from the static build; they
-  are now recompiled in. The whole game runs fully static (no on-the-fly
-  compiles) on the tested saves.
-- **Failed fusion + A on a world-map circle** no longer hangs the game, and the
-  **255 Senzu Beans** item-count underflow is blocked. Both fixes are on by
-  default (`GBARECOMP_BF_FUSION_GUARD=0` / `GBARECOMP_BF_ITEM_GUARD=0` restore
-  the original behaviour).
-- **Widescreen**: no more grid of stray dots in the margins; the HUD stays on
-  the screen edge while an area-name banner is shown.
-- **Classic 240 px profile**: L-turbo, Select auto-advance and the L+R music
-  player now work there too, and holding Select while walking no longer presses
-  A by itself.
-- A save state taken with the West City waypoint no longer crashes when loaded
-  without it.
+This version catches up with the original project
+([mstan/DragonBallZBuusFuryRecomp](https://github.com/mstan/DragonBallZBuusFuryRecomp)
+v0.0.12, 5 Dec 2026) and its engine, keeping everything this fork adds. The
+version jumps to 0.1.0 so it is never confused with the original project's
+own 0.0.x numbers.
 
-**Widescreen**
-- Logo screens fill the whole width, and the **flight world map** now extends
-  its sky and horizon haze to both edges.
-- Optional **title-page art** for the wide margins (new manga panels for the
-  Spanish title, sky and Dragon Ball rim for the USA one), composed for every
-  window width. Off by default; the launcher's "extras" profile turns it on.
+**From the original project**
+- **New GPU renderer and engine core** (gbarecomp / recomp-ui of December
+  2026). A graphics card with OpenGL ES 3 support is now required.
+- **Health bar fix**: the status strip stays in one piece in the areas where
+  the game moves it to other sprite slots (Chapter 3 roads).
+- **Sprite transparency** fixed in the widescreen margins.
+- **Audio quality setting honoured**: the launcher's sample-rate choice now
+  reaches the game (48 kHz by default).
+- **Gameplay diagnostics**: a short rolling record of inputs and game state
+  that you can attach to a bug report. On by default; turn it off in **Mods**.
+- **New optional mod "Progress Cheats"** (off by default): max stats, all
+  inventory items, all exhibits. Its "max experience" and "all characters"
+  entries were left out: the in-game Cheats menu already has Max EXP and a
+  safer story-characters preset that keeps fusions on their timer.
+- **Widescreen is on by default** for new profiles (the faithful 240x160 view
+  is one click away in **Mods**).
 
-**Content (in-game Cheats menu, all off by default)**
-- **All story characters at save pads**: Goku, Gohan, Goten, Trunks and Vegeta
-  can be picked from any save pad.
-- **Gohan: Great Saiyaman form**, the unfinished form left in the game, plus a
-  preset that restores his Super Saiyan.
+**Fixed in this fork during the update**
+- The **Spanish translation** and the **No-Intro dump** run fully compiled on
+  the new engine (out of the box it only trusted the exact USA image for the
+  game's RAM code and fell back to slow interpretation).
+- **Save states from v0.0.7 and v0.0.8 still load** (F1-F9 and autosave).
 
-**Engine**
-- Updated to the current gbarecomp and recomp-ui: **stereo audio** and about
-  **40 % faster** emulation on the test machine. Save states from v0.0.7 still
-  load (verified frame-for-frame against the previous build).
+**Kept from this fork**: fast text, Select auto-advance, L turbo, L+R music
+player, menus and HUD to the edges, title-page art (opt-in), in-game Cheats
+menu with multipliers and Editor, Start+Select menu, fusion and Senzu fixes,
+EN/ES launcher, 100 % static coverage.
 
 ## Highlights
 
@@ -135,20 +134,21 @@ straight to the game on later launches.
 
 ## Widescreen mod
 
-**Buu's Fury Adaptive Widescreen** is optional and **off by default**. As the
+**Buu's Fury Adaptive Widescreen** is optional and **on by default** for new profiles. As the
 window widens, the logical view grows from 240×160 up to 480×160, revealing real
 authored world in the margins (it is neither a stretch nor a crop), with field
 chunk streaming and expanded actor visibility. The faithful **240×160 image
-stays identical** with the mod off. Enable it on the launcher's **Mods** page.
+stays identical** with the mod off. Turn it on or off on the launcher's **Mods** page.
 
 ## Controls and shortcuts
 
 | GBA control | Keyboard |
 |---|---|
 | D-Pad | Arrow keys |
-| A / B | Z / X |
+| A / B | X / Z |
 | Start | Enter |
-| Select | Backspace |
+| Select | Right Shift |
+| L / R | C / V |
 
 - **Shift+F1–F9**: save state · **F1–F9**: load state.
 - **Fast-forward** and **rewind**: from the in-game tools menu.
@@ -166,11 +166,9 @@ git clone --recurse-submodules `
   https://github.com/novapowers0/DragonBallZBuusFuryRecomp.git
 cd DragonBallZBuusFuryRecomp
 
-cmake -S gbarecomp -B gbarecomp/build -G Ninja
-cmake --build gbarecomp/build --target gba_recompile
-pwsh tools/regen.ps1
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build --target DragonBallZBuusFuryRecomp
+python gbarecomp/tools/consumer_build.py --project-root . `
+  --rom roms/dragon_ball_z_buus_fury_usa.gba --bios path/to/gba_bios.bin `
+  --build-dir build --profile quick
 ```
 
 Generation requires the supported ROM revision and a retail GBA BIOS; their

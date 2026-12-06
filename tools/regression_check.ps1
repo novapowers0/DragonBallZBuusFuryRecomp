@@ -172,9 +172,16 @@ function Invoke-Frame([string]$state, [int]$width, [string]$pngOut, [string]$rom
     $previous = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
+        # GPU-only engines (Dec 2026) render pictures only through the GPU
+        # presenter, so use its unattended capture (a never-shown window):
+        # load the state, capture presented frame $Frames, exit.
+        $capDir = Join-Path $scratch ("cap_$width")
+        Remove-Item -LiteralPath $capDir -Recurse -Force -ErrorAction SilentlyContinue
         $out = & $Exe --bios $Bios --rom $rom --save-path $save `
-            --view-width $width --no-window --quiet `
-            --load-state $state --frames $Frames --dump-png $pngOut 2>&1
+            --view-width $width --volume 0 --load-state $state `
+            --capture-out $capDir --capture-size "${width}x160" `
+            --capture-from $Frames --capture-to $Frames `
+            --exit-at-frame ($Frames + 2) 2>&1
         $code = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $previous
@@ -183,7 +190,9 @@ function Invoke-Frame([string]$state, [int]$width, [string]$pngOut, [string]$rom
         $tail = (@($out | Select-Object -Last 3) -join ' | ')
         throw "runtime exited $code ($tail)"
     }
-    if (-not (Test-Path -LiteralPath $pngOut)) { throw "no frame was dumped" }
+    $shot = Join-Path $capDir ('frame_{0:D6}.png' -f $Frames)
+    if (-not (Test-Path -LiteralPath $shot)) { throw "no frame was captured" }
+    Move-Item -LiteralPath $shot -Destination $pngOut -Force
 }
 
 function Compare-Strip([string]$widePng, [string]$nativePng) {

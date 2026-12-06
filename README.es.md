@@ -12,7 +12,7 @@ código ARM original del juego se recompila estáticamente y se enlaza en un
 ejecutable autónomo con su propio launcher y sistema de mods. Es un port real,
 no un emulador.
 
-[![Versión](https://img.shields.io/badge/version-v0.0.8-blue?style=flat-square)](../../releases)
+[![Versión](https://img.shields.io/badge/version-v0.1.0-blue?style=flat-square)](../../releases)
 [![Plataforma](https://img.shields.io/badge/Plataforma-Windows%20x64-0078D6?style=flat-square)](../../releases)
 [![Licencia](https://img.shields.io/badge/licencia-PolyForm%20Noncommercial%201.0.0-lightgrey?style=flat-square)](LICENSE)
 [![Estrellas](https://img.shields.io/github/stars/novapowers0/DragonBallZBuusFuryRecomp?style=flat-square&color=yellow)](https://github.com/novapowers0/DragonBallZBuusFuryRecomp)
@@ -25,7 +25,7 @@ no un emulador.
 | **Plataforma** | Windows x64 |
 | **Motor** | Game Boy Advance (gbarecomp) |
 | **Género** | Action RPG |
-| **Versión** | v0.0.8 (preview) |
+| **Versión** | v0.1.0 (preview) |
 
 Copyright (c) 2026 **NovaPowers**. Publicado bajo la PolyForm Noncommercial
 License 1.0.0 (ver [`LICENSE`](LICENSE)).
@@ -36,42 +36,45 @@ License 1.0.0 (ver [`LICENSE`](LICENSE)).
 
 ---
 
-## Novedades (v0.0.8)
+## Novedades (v0.1.0 · edición NovaPowers)
 
-**Correcciones**
-- **Fusionarse ya no cierra el juego**: faltaban en el build estático unas 220
-  rutinas de habilidades de Gotenks/Gogeta (y del menú de objetos); ahora están
-  recompiladas. Todo el juego corre 100 % estático (sin compilar nada al vuelo)
-  en las partidas probadas.
-- **Fusión fallida + A en un círculo del mapa del mundo** ya no cuelga el juego,
-  y se bloquea el exploit de las **255 Semillas del Ermitaño**. Ambas
-  correcciones vienen activadas (`GBARECOMP_BF_FUSION_GUARD=0` /
-  `GBARECOMP_BF_ITEM_GUARD=0` vuelven al comportamiento original).
-- **Pantalla ancha**: desaparece la rejilla de puntos en los márgenes; el HUD se
-  queda en el borde también mientras se ve el rótulo de la zona.
-- **Perfil clásico 240 px**: el turbo con L, el avance con Select y el
-  reproductor de música L+R funcionan también ahí, y mantener Select al caminar
-  ya no pulsa A por su cuenta.
-- Un estado guardado con el atajo de West City ya no se cuelga al cargarlo sin él.
+Esta versión se pone al día con el proyecto original
+([mstan/DragonBallZBuusFuryRecomp](https://github.com/mstan/DragonBallZBuusFuryRecomp)
+v0.0.12, 5 dic 2026) y con su motor, sin perder nada de lo que añade este
+fork. La versión salta a 0.1.0 para no confundirse con los números 0.0.x del
+original.
 
-**Pantalla ancha**
-- Los logos ocupan todo el ancho y el **mapa del mundo** en vuelo extiende su
-  cielo y la bruma del horizonte hasta los bordes.
-- **Arte opcional de portada** para los márgenes (viñetas de manga nuevas en la
-  portada española; cielo y Bola de Dragón en la USA), compuesto para cada ancho
-  de ventana. Apagado por defecto; lo activa el perfil "extras" del lanzador.
+**Del proyecto original**
+- **Nuevo renderizado por tarjeta gráfica y motor actualizado** (gbarecomp /
+  recomp-ui de diciembre de 2026). Ahora hace falta una tarjeta gráfica con
+  OpenGL ES 3.
+- **Barra de vida**: ya no se rompe en las zonas donde el juego la mueve a
+  otros huecos de sprites (caminos del capítulo 3).
+- **Transparencias de sprites** corregidas en los márgenes de pantalla ancha.
+- **Calidad de audio**: la frecuencia elegida en el lanzador ya se aplica
+  (48 kHz por defecto).
+- **Diagnóstico de partida**: un registro corto de controles y estado que se
+  puede adjuntar a un informe de fallo. Activado por defecto; se apaga en
+  **Mods**.
+- **Nuevo mod opcional "Progress Cheats"** (apagado): estadísticas al máximo,
+  todos los objetos y todas las exposiciones. Se han quitado su "experiencia
+  máxima" y "todos los personajes": el menú de trucos ya tiene EXP máxima y
+  una versión más segura con los personajes de la historia, que deja las
+  fusiones con su temporizador.
+- **Pantalla ancha activada por defecto** en perfiles nuevos (la vista fiel
+  240x160 está a un clic en **Mods**).
 
-**Contenido (menú de trucos, todo apagado por defecto)**
-- **Todos los personajes de la historia en los círculos de guardado**: Goku,
-  Gohan, Goten, Trunks y Vegeta desde cualquier círculo.
-- **Gohan: forma Gran Saiyaman**, la forma sin terminar que quedó en el juego,
-  y un truco que le devuelve la Super Saiyajin.
+**Arreglado en este fork durante la actualización**
+- La **traducción al español** y el **dump No-Intro** funcionan 100 %
+  compilados con el motor nuevo (de serie solo se fiaba de la ROM USA exacta
+  para el código que el juego copia a memoria y pasaba a modo lento).
+- **Los estados guardados de la v0.0.7 y la v0.0.8 siguen cargando** (F1-F9 y
+  autoguardado).
 
-**Motor**
-- Actualizado a gbarecomp y recomp-ui actuales: **audio estéreo** y alrededor de
-  un **40 % más rápido** en el equipo de pruebas. Los estados guardados de la
-  v0.0.7 siguen cargando (verificado fotograma a fotograma contra el build
-  anterior).
+**Se mantiene de este fork**: texto rápido, avance con Select, turbo con L,
+reproductor de música L+R, menús y HUD a los bordes, arte de portada
+(opcional), menú de trucos con multiplicadores y editor, menú Start+Select,
+arreglos de fusión y Semillas, lanzador EN/ES y cobertura estática al 100 %.
 
 ## Lo más destacado
 
@@ -135,12 +138,12 @@ boot** para ir directo al juego en los siguientes arranques.
 
 ## Mod de pantalla ancha
 
-**Buu's Fury Adaptive Widescreen** es opcional y está **desactivado por
-defecto**. Al ensanchar la ventana, la vista lógica crece de 240×160 hasta
+**Buu's Fury Adaptive Widescreen** es opcional y está **activado por
+defecto** en perfiles nuevos. Al ensanchar la ventana, la vista lógica crece de 240×160 hasta
 480×160 revelando mundo autoría real en los márgenes (no es un estirado ni un
 recorte), con streaming de los chunks de campo y visibilidad de actores
 ampliada. La imagen fiel **240×160 permanece idéntica** con el mod apagado.
-Actívalo en la página **Mods** del launcher.
+Se activa o desactiva en la página **Mods** del lanzador.
 
 ## Controles y atajos
 
@@ -167,11 +170,9 @@ git clone --recurse-submodules `
   https://github.com/novapowers0/DragonBallZBuusFuryRecomp.git
 cd DragonBallZBuusFuryRecomp
 
-cmake -S gbarecomp -B gbarecomp/build -G Ninja
-cmake --build gbarecomp/build --target gba_recompile
-pwsh tools/regen.ps1
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build --target DragonBallZBuusFuryRecomp
+python gbarecomp/tools/consumer_build.py --project-root . `
+  --rom roms/dragon_ball_z_buus_fury_usa.gba --bios ruta/a/gba_bios.bin `
+  --build-dir build --profile quick
 ```
 
 La generación requiere la revisión de ROM soportada y una BIOS GBA retail; sus
