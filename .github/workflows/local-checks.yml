@@ -1,0 +1,20 @@
+name: Portable checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: true
+      - run: python3 -m compileall -q tools/check_release.py tools/audit_checkpoint.py tools/capture_checkpoint.py tools/measure_field_edges.py tools/test_measure_field_edges.py tools/test_recovery.py tools/verify_inspector.py tools/verify_upgrade.py tools/verify_profiles.py tools/playtest_report.py tools/replay_route.py tools/first_save.py tools/compare_audio.py tools/audit_training.py tools/language_pack.py tools/play_language.py tools/audit_spanish.py tools/cave_route.py tools/verify_cave_save.py tools/tournament_route.py tools/forest_route.py tools/forest_edges.py tools/west_route.py tools/spain_text.py tools/gamebot_route.py tools/gamebot_fight.py tools/satan_route.py tools/gamebot_trace.py tools/gamebot_training.py tools/gamebot_gravity.py tools/gamebot_junior.py tools/gamebot_arena.py tools/gamebot_bridge.py tools/gamebot_hill.py tools/campaign_chain.py
+      - run: python3 tools/check_release.py
+      - run: python3 tools/test_ui_text.py
+      - run: python3 -m unittest discover -s tools -p 'test_campaign*.py'
+      - run: python3 -m unittest discover -s tools -p 'test_localization_bot.py'
+      - run: python3 -m unittest discover -s tools -p 'test_spain_text.py'
+      - run: python3 -m unittest discover -s tools -p 'test_gamebot*.py'
+      - run: g++ -std=c++17 -Wall -Wextra -Werror tools/test_field_scenery.cpp -o "$RUNNER_TEMP/scenery" && "$RUNNER_TEMP/scenery"

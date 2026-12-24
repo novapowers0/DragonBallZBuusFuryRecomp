@@ -1,40 +1,9 @@
-<#
-Adaptive-widescreen differential regression check (headless, Windows).
-
-The game's save states do not capture animation timers, so two independent
-*real-time* runs of the same state drift apart (walking actors, typewriter
-text). This tool avoids that entirely by using the runtime's deterministic
-frame stepping (`--frames`): both runs advance the SAME number of emulated
-frames from the SAME state, so the only remaining difference is rendering.
-
-For every *.state in -StateDir it:
-
-  1. runs the recompiled game headless at the widescreen width,
-  2. runs it headless at the native 240x160 width,
-  3. compares the central 240-wide strip of the wide frame against the native
-     frame, pixel for pixel,
-
-and reports the percentage of differing pixels per state. The widescreen
-enhancement must be a pure superset of the native image: the authored 240x160
-region (the strip the two share) has to be identical, so anything above
--MaxDiffPercent is a rendering regression.
-
-One deliberate exception: the adaptive-view mod anchors the top-left status
-group (portrait/health/energy, native rect x<96,y<32) to the physical left
-edge of expanded views (Legacy of Goku II parity), so that group's native
-pixels are expected to differ. Every pixel outside that group must still be
-pixel-exact; the group itself is validated by dedicated edge-position
-screenshots in the session notes.
-
-Exit code is non-zero if any state exceeds the tolerance or fails to run, which
-makes this usable as a pre-release gate.
-
-The tool never writes the game ROM, BIOS, or save states into the tree; it uses
-a scratch directory under the system temp folder.
-
-Usage:
-  pwsh tools\regression_check.ps1 -StateDir C:\states\buus_fury
-  pwsh tools\regression_check.ps1 -StateDir ..\captures -Frames 120
+﻿<#
+Compare native 240x160 with a wider capture at the same frame.
+Run on a disposable build with no other game instance. The original mod
+state is restored byte for byte. Only use -MovedHud for a scene where
+the status panel moves to the left edge. Compare a reviewed full frame
+separately with check_release.py --frames NATIVE WIDE --reference EXPECTED.
 #>
 param(
     [Parameter(Mandatory = $true)][string]$StateDir,
@@ -43,10 +12,11 @@ param(
     [string]$BuildDir = '',
     [string]$Exe = '',
     [int]$Frames = 90,
-    [int]$NativeWidth = 240,
-    [int]$WideWidth = 480,
-    [ValidateRange(0.0, 100.0)][double]$MaxDiffPercent = 0.05,
-    [int]$PixelThreshold = 8
+    [ValidateSet(240)][int]$NativeWidth = 240,
+    [ValidateRange(241,480)][int]$WideWidth = 480,
+    [ValidateRange(0.0, 100.0)][double]$MaxDiffPercent = 0,
+    [ValidateRange(0,255)][int]$PixelThreshold = 0,
+    [switch]$MovedHud
 )
 
 $ErrorActionPreference = 'Stop'
@@ -86,7 +56,7 @@ $preferredNames = @(
 $romCandidates = @()
 if ($Rom) {
     if (-not (Test-Path -LiteralPath $Rom)) { throw "ROM not found: $Rom" }
-    $romCandidates = @($Rom)
+    $romCandidates = @((Resolve-Path -LiteralPath $Rom).Path)
 } else {
     foreach ($dir in $searchDirs) {
         foreach ($name in $preferredNames) {
@@ -107,14 +77,11 @@ if ($romCandidates.Count -eq 0) {
 
 $stateRoot = (Resolve-Path -LiteralPath $StateDir).Path
 $states = @(Get-ChildItem -LiteralPath $stateRoot -Recurse -File -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -like '*.state' -or $_.Name -like '*.state1' } |
+    Where-Object { $_.Name -match '\.state[0-9]*$' } |
     Sort-Object FullName)
 if ($states.Count -eq 0) { throw "No .state files under $stateRoot." }
 
-# Adaptive widescreen is owned by a mod package and is disabled by default, so
-# --view-width alone never widens the frame (the mod state is authoritative).
-# Enable every feature of the catalog next to the executable for the duration
-# of the check, then restore whatever was there before.
+# Select only adaptive-view. Another mod may have a higher version.
 $exeDir = Split-Path -Parent $Exe
 $modsDir = Join-Path $exeDir 'mods'
 $modStatePath = Join-Path $modsDir 'state.toml'
@@ -125,6 +92,7 @@ if (Test-Path -LiteralPath $packagesDir) {
     $manifests = @(Get-ChildItem -LiteralPath $packagesDir -Recurse -File -Filter 'manifest.toml')
     # Prefer the highest package version (stale build copies can linger).
     $manifest = $manifests |
+        Where-Object { $_.Directory.Parent.Name -eq 'dragon-ball-z-buus-fury.enhancement.adaptive-view' } |
         Sort-Object -Property {
             [version](Split-Path -Leaf (Split-Path -Parent $_.FullName))
         } -Descending | Select-Object -First 1
@@ -136,9 +104,11 @@ if (Test-Path -LiteralPath $packagesDir) {
             ForEach-Object {
                 [regex]::Match($_.Groups[1].Value, '(?m)^\s*id\s*=\s*"([^"]+)"').Groups[1].Value
             }
-        if ($pkgId -and $pkgVer -and $featIds.Count -gt 0) {
+        if ($pkgId -eq 'dragon-ball-z-buus-fury.enhancement.adaptive-view' -and
+            $pkgVer -eq $manifest.Directory.Name -and $featIds -contains 'adaptive-view') {
+            $featIds = @('adaptive-view')
             if (Test-Path -LiteralPath $modStatePath) {
-                $modStateBackup = Get-Content -LiteralPath $modStatePath -Raw
+                $modStateBackup = [IO.File]::ReadAllBytes($modStatePath)
             }
             $sb = [System.Text.StringBuilder]::new()
             [void]$sb.AppendLine('format_version = 1')
@@ -154,30 +124,43 @@ if (Test-Path -LiteralPath $packagesDir) {
                 [void]$sb.AppendLine('enabled = true')
             }
             New-Item -ItemType Directory -Force -Path $modsDir | Out-Null
-            Set-Content -LiteralPath $modStatePath -Value $sb.ToString() -Encoding ascii
+            $modTemplate = $sb.ToString()
             $modEnabled = $true
-            Write-Host "Enabled mod package $pkgId $pkgVer ($($featIds -join ', ')) for the check."
+            Write-Host "Selected mod package $pkgId $pkgVer ($($featIds -join ', ')) for the check."
         }
     }
 }
 
+if (-not $modEnabled) { throw 'No valid adaptive-view manifest found.' }
 $scratch = Join-Path ([System.IO.Path]::GetTempPath()) ('buus_fury_regression_' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $scratch | Out-Null
 
 function Invoke-Frame([string]$state, [int]$width, [string]$pngOut, [string]$rom) {
-    $save = Join-Path $scratch ("save_$width.sav")
+    $setting = if ($width -eq 240) { 'false' } else { 'true' }
+    [IO.File]::WriteAllText($modStatePath, $modTemplate.Replace('enabled = true', "enabled = $setting"))
+    $save = Join-Path $scratch ([guid]::NewGuid().ToString('N') + '.sav')
+    $romCopy = Join-Path $scratch 'test.gba'
+    [IO.File]::Copy($rom, $romCopy, $true)
     # The runtime logs to stderr; merging it with 2>&1 under a global
     # ErrorActionPreference=Stop turns each log line into a terminating error,
     # so relax it around the native call.
     $previous = $ErrorActionPreference
+    $savedEnv = @{}
+    $overrides = @{SDL_JOYSTICK_HIDAPI='0'; SDL_XINPUT_ENABLED='0'; SDL_JOYSTICK_RAWINPUT='0';
+                   SDL_DIRECTINPUT_ENABLED='0'; SDL_AUDIODRIVER='dummy'}
     $ErrorActionPreference = 'Continue'
     try {
+        foreach ($name in $overrides.Keys) {
+            $savedEnv[$name] = [Environment]::GetEnvironmentVariable($name)
+            [Environment]::SetEnvironmentVariable($name,$overrides[$name])
+        }
+
         # GPU-only engines (Dec 2026) render pictures only through the GPU
         # presenter, so use its unattended capture (a never-shown window):
         # load the state, capture presented frame $Frames, exit.
         $capDir = Join-Path $scratch ("cap_$width")
         Remove-Item -LiteralPath $capDir -Recurse -Force -ErrorAction SilentlyContinue
-        $out = & $Exe --bios $Bios --rom $rom --save-path $save `
+        $out = & $Exe --bios $Bios --rom $romCopy --save-path $save `
             --view-width $width --volume 0 --load-state $state `
             --capture-out $capDir --capture-size "${width}x160" `
             --capture-from $Frames --capture-to $Frames `
@@ -185,7 +168,9 @@ function Invoke-Frame([string]$state, [int]$width, [string]$pngOut, [string]$rom
         $code = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $previous
+        foreach ($name in $savedEnv.Keys) { [Environment]::SetEnvironmentVariable($name,$savedEnv[$name]) }
     }
+    if ($code -eq 0 -and -not ($out -match 'savestate_loaded ')) { throw "State was not loaded" }
     if ($code -ne 0) {
         $tail = (@($out | Select-Object -Last 3) -join ' | ')
         throw "runtime exited $code ($tail)"
@@ -199,19 +184,22 @@ function Compare-Strip([string]$widePng, [string]$nativePng) {
     $wide = [System.Drawing.Bitmap]::FromFile($widePng)
     $native = [System.Drawing.Bitmap]::FromFile($nativePng)
     try {
-        $height = [Math]::Min($wide.Height, $native.Height)
-        if ($height -le 0) { throw "empty frame" }
+        if ($native.Width -ne 240 -or $native.Height -ne 160 -or
+            $wide.Width -ne $WideWidth -or $wide.Height -ne 160) { throw "Unexpected frame dimensions" }
+        $height = 160
         $offsetX = [int](($wide.Width - $native.Width) / 2)
         if ($wide.Width -le $native.Width) {
             throw "wide frame ($($wide.Width)) did not widen past native ($($native.Width)): the adaptive-view mod is disabled or not expanding"
         }
         $diff = 0
+        $compared = 0
         for ($y = 0; $y -lt $height; $y++) {
             for ($x = 0; $x -lt $native.Width; $x++) {
                 # Skip the status group's native rect: the mod deliberately
                 # relocates it to the physical left edge in expanded views
                 # (see header). Its world pixels must still match.
-                if ($x -lt 96 -and $y -lt 32) { continue }
+                if ($MovedHud -and $x -lt 96 -and $y -lt 32) { continue }
+                $compared++
                 $a = $wide.GetPixel($offsetX + $x, $y)
                 $b = $native.GetPixel($x, $y)
                 $d = [Math]::Max(
@@ -220,7 +208,7 @@ function Compare-Strip([string]$widePng, [string]$nativePng) {
                 if ($d -gt $PixelThreshold) { $diff++ }
             }
         }
-        return ($diff / ([double]($native.Width * $height)) * 100.0)
+        return ($diff / ([double]$compared) * 100.0)
     } finally {
         $wide.Dispose()
         $native.Dispose()
@@ -260,7 +248,7 @@ try {
 } finally {
     if ($modEnabled) {
         if ($null -ne $modStateBackup) {
-            Set-Content -LiteralPath $modStatePath -Value $modStateBackup -Encoding ascii
+            [IO.File]::WriteAllBytes($modStatePath, $modStateBackup)
         } else {
             Remove-Item -LiteralPath $modStatePath -Force -ErrorAction SilentlyContinue
         }
@@ -279,4 +267,4 @@ if ($failures -gt 0) {
     Write-Error "$failures state(s) diverged beyond tolerance."
     exit 1
 }
-Write-Host 'Adaptive widescreen differential check: PASS.'
+Write-Host 'Center PASS. Check margins separately with check_release.py --frames and --reference.'
