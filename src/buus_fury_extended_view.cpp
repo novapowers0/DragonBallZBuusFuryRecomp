@@ -17,6 +17,10 @@
 #include "runtime_bus_bridge.h"
 #include "title_margin_art.h"
 #include "field_scenery.h"
+#include "gameplay_aids.h"
+#include "graphics_codec.h"
+#include "guest_memory.h"
+#include "outfits.h"
 
 extern "C" unsigned g_ws_active;
 extern "C" unsigned g_ws_extra_left;
@@ -144,29 +148,6 @@ std::uint32_t ewram32(gba::GbaBus* bus, std::uint32_t address) {
         (static_cast<std::uint32_t>(p[3]) << 24);
 }
 
-std::uint8_t mem8(gba::GbaBus* bus, std::uint32_t address) {
-    if (!bus) return 0;
-    if (address >= 0x02000000u && address < 0x02040000u)
-        return bus->ewram_ptr()[address - 0x02000000u];
-    if (address >= 0x03000000u && address < 0x03008000u)
-        return bus->iwram_ptr()[address - 0x03000000u];
-    if (address >= 0x08000000u &&
-        address - 0x08000000u < bus->rom_size()) {
-        return bus->rom_ptr()[address - 0x08000000u];
-    }
-    return 0;
-}
-
-std::uint16_t mem16(gba::GbaBus* bus, std::uint32_t address) {
-    return static_cast<std::uint16_t>(mem8(bus, address)) |
-        static_cast<std::uint16_t>(mem8(bus, address + 1u) << 8);
-}
-
-std::uint32_t mem32(gba::GbaBus* bus, std::uint32_t address) {
-    return static_cast<std::uint32_t>(mem16(bus, address)) |
-        (static_cast<std::uint32_t>(mem16(bus, address + 2u)) << 16);
-}
-
 int distance(int a, int b) {
     return std::abs(a - b);
 }
@@ -239,184 +220,6 @@ bool match_actor_x(gba::GbaBus* bus, int raw_x, int raw_y, int* out_x) {
     return true;
 }
 
-class FieldBitReader {
-public:
-    FieldBitReader(gba::GbaBus* bus, std::uint32_t address)
-        : bus_(bus), address_(address) {}
-
-    std::uint32_t bits(unsigned count) {
-        if (count > 31u) {
-            ok_ = false;
-            return 0u;
-        }
-        std::uint32_t value = 0u;
-        while (count--)
-            value = (value << 1) | bit();
-        return value;
-    }
-
-    bool ok() const { return ok_; }
-
-private:
-    std::uint32_t bit() {
-        if (remaining_ == 0u) {
-            if (!bus_ || address_ < 0x08000000u ||
-                address_ - 0x08000000u + 4u > bus_->rom_size()) {
-                ok_ = false;
-                return 0u;
-            }
-            word_ = mem32(bus_, address_);
-            address_ += 4u;
-            remaining_ = 32u;
-        }
-        const std::uint32_t value = word_ >> 31;
-        word_ <<= 1;
-        --remaining_;
-        return value;
-    }
-
-    gba::GbaBus* bus_ = nullptr;
-    std::uint32_t address_ = 0u;
-    std::uint32_t word_ = 0u;
-    unsigned remaining_ = 0u;
-    bool ok_ = true;
-};
-
-bool decode_field_chunk(
-    gba::GbaBus* bus, std::uint32_t descriptor,
-    std::array<std::uint8_t, kFieldChunkBytes>* out) {
-    if (!bus || !out || descriptor < 0x08000000u ||
-        descriptor - 0x08000000u + 8u > bus->rom_size())
-        return false;
-
-    const std::uint32_t kind = mem32(bus, descriptor);
-    const std::uint32_t output_size = mem32(bus, descriptor + 4u);
-    if (output_size != kFieldChunkBytes)
-        return false;
-
-    if (kind == 0u) {
-        if (descriptor - 0x08000000u + 8u + output_size >
-            bus->rom_size())
-            return false;
-        for (std::size_t i = 0; i < out->size(); ++i)
-            (*out)[i] = mem8(bus, descriptor + 8u +
-                static_cast<std::uint32_t>(i));
-        return true;
-    }
-    if (kind != 1u && kind != 2u)
-        return false;
-
-    FieldBitReader reader(bus, descriptor + 8u);
-    std::size_t produced = 0u;
-    unsigned distance_bits = 8u;
-    unsigned literal_bits = kind;
-    std::uint32_t literal_base = 0u;
-    std::uint32_t last_distance = 1u;
-
-    auto append = [&](std::uint32_t value) {
-        if (produced >= out->size()) return false;
-        (*out)[produced++] = static_cast<std::uint8_t>(value);
-        return true;
-    };
-    auto copy = [&](std::uint32_t distance, std::uint32_t length) {
-        if (distance == 0u || distance > produced ||
-            length > out->size() - produced)
-            return false;
-        while (length--) {
-            (*out)[produced] = (*out)[produced - distance];
-            ++produced;
-        }
-        return true;
-    };
-    auto gamma = [&]() {
-        std::uint32_t value = 1u;
-        do {
-            value = (value << 1) | reader.bits(1u);
-        } while (reader.bits(1u) != 0u && reader.ok());
-        return value;
-    };
-
-    bool terminated = false;
-    for (unsigned commands = 0; commands < 65536u && !terminated;
-         ++commands) {
-        if (reader.bits(1u) != 0u) {
-            if (literal_bits > 24u ||
-                !append(reader.bits(literal_bits) + literal_base))
-                return false;
-            continue;
-        }
-
-        if (reader.bits(1u) != 0u) {
-            const std::uint32_t code = gamma();
-            std::uint32_t distance = 0u;
-            std::uint32_t length = 0u;
-            if (code == 2u) {
-                distance = last_distance;
-                length = gamma();
-            } else {
-                if (distance_bits > 24u || code < 3u)
-                    return false;
-                distance =
-                    reader.bits(distance_bits) +
-                    ((code - 3u) << distance_bits);
-                last_distance = distance;
-                length = gamma();
-                if (distance >= 0x10000u)
-                    length += 3u;
-                else if (distance >= 0x37FFu)
-                    length += 2u;
-                else if (distance >= 0x027Fu)
-                    length += 1u;
-                else if (distance <= 0x007Fu)
-                    length += 4u;
-            }
-            if (!copy(distance, length))
-                return false;
-            continue;
-        }
-
-        if (reader.bits(1u) == 0u) {
-            const std::uint32_t distance = reader.bits(7u);
-            if (distance != 0u) {
-                last_distance = distance;
-                if (!copy(distance, reader.bits(2u) + 2u))
-                    return false;
-            } else {
-                const unsigned code = reader.bits(2u);
-                if (code == 0u) {
-                    terminated = true;
-                } else {
-                    distance_bits = reader.bits(code + 3u);
-                }
-            }
-            continue;
-        }
-
-        const int short_code =
-            static_cast<int>(reader.bits(4u)) - 1;
-        if (short_code == 0) {
-            if (!append(0u)) return false;
-        } else if (short_code > 0) {
-            if (!copy(static_cast<unsigned>(short_code), 1u))
-                return false;
-        } else if (reader.bits(1u) != 0u) {
-            do {
-                for (unsigned i = 0; i < 256u; ++i) {
-                    if (!append(reader.bits(8u))) return false;
-                }
-            } while (reader.bits(1u) != 0u && reader.ok());
-        } else {
-            literal_base = 0u;
-            literal_bits = 7u + reader.bits(1u);
-            if (literal_bits == 7u)
-                literal_base = reader.bits(8u);
-        }
-        if (!reader.ok())
-            return false;
-    }
-    return reader.ok() && terminated && produced == out->size();
-}
-
 const std::uint8_t* decoded_field_chunk(
     gba::GbaBus* bus, std::uint32_t descriptor) {
     DecodedChunkCache& cache = g_decoded_chunks;
@@ -428,7 +231,9 @@ const std::uint8_t* decoded_field_chunk(
     }
 
     DecodedChunkCache::Entry entry;
-    if (!decode_field_chunk(bus, descriptor, &entry.pixels))
+    if (!bus || descriptor < 0x08000000u ||
+        !decode_graphics(bus->rom_ptr(), bus->rom_size(), descriptor - 0x08000000u,
+                         entry.pixels.data(), entry.pixels.size()))
         return nullptr;
     cache.order.push_front(descriptor);
     entry.lru = cache.order.begin();
@@ -1565,6 +1370,7 @@ extern "C" int buus_fury_bus_write_override(
 extern "C" int buus_fury_bus_read_override(
     std::uint32_t pc, std::uint32_t address, std::uint32_t width,
     std::uint32_t original, std::uint32_t* out_value) {
+    if (width == 4u && out_value && outfits::sprite_read(original, out_value)) return 1;
     gba::GbaBus* bus = active_bus();
     if (out_value &&
         waypoint_patch_read(address, width, out_value, g_waypoint_feature))
@@ -1601,7 +1407,8 @@ extern "C" int buus_fury_bus_read_override(
         // walkable field gameplay a held L boosts the hero's walking step
         // 1.5x through the write override; menus and cutscenes keep the
         // auto-advance behavior below untouched (that one keys on Select).
-        update_turbo(bus, walkable_field, (original & 0x200u) == 0u);
+        update_turbo(bus, walkable_field,
+                     ((original & 0x200u) == 0u) != aids::g_always_run);
         update_sound_test_keys(original, walkable_field);
         // Service the music-cycle request right here: the keypad poll runs
         // with the game's own return frames open, which is the clean context
@@ -1609,8 +1416,10 @@ extern "C" int buus_fury_bus_read_override(
         // frame to be consumed by the callee's pop{pc}).
         if (g_song_cycle_request != 0)
             sound_test_service(bus);
-        if ((original & 0x004u) == 0u && (g_runtime_vblank_starts % 20ull) < 2ull &&
-            (!walkable_field || g_intro_hillside)) {
+        const bool scene_skip =
+            (original & 0x004u) == 0u && (!walkable_field || g_intro_hillside);
+        if (scene_skip) aids::note_scene_skip();
+        if (scene_skip && (g_runtime_vblank_starts % 20ull) < 2ull) {
             const std::uint32_t button =
                 (g_single_chunk_bg3_scene || walkable_field) ? 0x0002u : 0x0001u;
             *out_value = keys & ~button;
@@ -1957,6 +1766,8 @@ void install_gameplay_hooks() {
 }
 
 }  // namespace
+
+bool walkable_field() { return walkable_field_now(active_bus()); }
 
 void frame_start(const gbarecomp::ExtendedViewFrameInfo*) {
     install_gameplay_hooks();

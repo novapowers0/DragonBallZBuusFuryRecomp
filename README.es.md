@@ -42,7 +42,7 @@ License 1.0.0 (ver [`LICENSE`](LICENSE)).
 
 **Menú del juego rehecho (Start + Select)**
 - Diseño propio con los colores del juego, letra nítida a cualquier tamaño de
-  ventana y siete secciones: Partida, Pantalla, Imagen, Sonido, Dificultad,
+  ventana y siete secciones: Partida, Aventura, Pantalla, Imagen, Sonido,
   Trucos y Editor.
 - Interruptores, barras con valor y una línea de ayuda por opción. Mantener
   pulsada una dirección acelera los valores grandes. Funciona igual con mando,
@@ -50,6 +50,27 @@ License 1.0.0 (ver [`LICENSE`](LICENSE)).
 - **En español si juegas con la traducción**, y en inglés con las ROM USA.
 - Las opciones que cambian la partida al guardar lo avisan. Salir del juego
   pide confirmarlo.
+
+**Comodidad (nuevo)**
+- **Trajes**: Goku, Goten, Trunks y Vegeta en seis colores; Gohan con ropa de
+  instituto, túnica de Kaio, traje naranja o Gran Saiyaman, con y sin casco. El
+  cambio se ve al momento y no toca la partida (Aventura → Trajes).
+- **Vida de los enemigos** sobre su cabeza: siempre o solo al herirlos.
+- **Correr siempre** sin mantener L, y **escenas rápidas** al mantener Select.
+- **Progreso**: nivel y experiencia que falta para los cinco personajes, y qué
+  piezas de la sala de exposiciones no llevas.
+- **Volver a la entrada de la zona** y **deshacer la última carga**.
+- **Guardado rápido**: el juego se acelera mientras escribe la partida.
+- Teclas nuevas: **F11** guarda estado, **F12** lo carga y **F10** hace una foto.
+  Se cambian en el lanzador.
+- Avisos en pantalla al guardar, cargar, rebobinar o cambiar el volumen. Cada
+  ranura dice cuándo se guardó.
+- **Modo de vista** (original, 16:9 o adaptable) desde el menú, **relleno nítido**
+  sin bordes negros y **rejilla de píxeles**.
+- El avance rápido puede activarse con una sola pulsación.
+- Lo que eliges en el menú **se recuerda** al volver a abrir. Los trucos no.
+- **Preparar un aviso de fallo**: crea una carpeta con foto, estado y versión.
+  No envía nada.
 
 **Lanzador y ventana**
 - Lanzador en español al elegir **ES**, ahora también en los mods y los
@@ -80,6 +101,10 @@ License 1.0.0 (ver [`LICENSE`](LICENSE)).
 **Partida**
 - Más código del juego compilado de antemano, con lo encontrado al recorrer la
   historia hasta la nave de Babidi.
+- Cargar una partida con un truco de «experiencia» encendido ya no multiplica la
+  experiencia que ya tenías.
+- Una escena muy larga en el modo de emergencia ya no cierra el juego.
+- Elegir una opción del menú con Enter ya no pulsa Start en el juego.
 - El avance con Select ya no se atasca en la escena de la colina ni en los
   primeros diálogos a 240x160.
 - `GBARECOMP_BF_SHORTCUTS=0` apaga los atajos añadidos (texto con Select, turbo

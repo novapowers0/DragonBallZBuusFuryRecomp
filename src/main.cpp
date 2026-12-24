@@ -5,6 +5,8 @@
 
 #include "game_entry.h"
 #include "buus_fury_extended_view.h"
+#include "gameplay_aids.h"
+#include "outfits.h"
 #include "ui_text_es.h"
 
 namespace {
@@ -97,7 +99,7 @@ const gbarecomp::CheatPreset kCheats[] = {
     {"Fast text (x3)",
      "Dialogue prints about three times as fast as the original pace.",
      "330038A4 0001",
-     "Game"},
+     "Adventure"},
 };
 
 // Gain multipliers: instead of pinning a value, these scale every gain the
@@ -158,26 +160,26 @@ const gbarecomp::CheatMultiplierTarget kExpSlow[] = {
 const gbarecomp::CheatMultiplierSpec kCheatMultipliers[] = {
     {"EXP x2 (all)",
      "Every experience gain counts double for all characters.",
-     kExpGainX2, 8, "Difficulty"},
+     kExpGainX2, 8, "Adventure/Difficulty"},
     {"EXP x4 (all)",
      "Every experience gain counts four times for all characters.",
-     kExpGainX4, 8, "Difficulty"},
+     kExpGainX4, 8, "Adventure/Difficulty"},
     {"Zenie x2",
      "Every Zenie you earn counts double. Spending and losses are unchanged.",
-     kZenieGainX2, 1, "Difficulty"},
+     kZenieGainX2, 1, "Adventure/Difficulty"},
     {"Zenie x4",
      "Every Zenie you earn counts four times. Spending and losses are "
      "unchanged.",
-     kZenieGainX4, 1, "Difficulty"},
+     kZenieGainX4, 1, "Adventure/Difficulty"},
     {"Damage taken x2 (hard)",
      "Hard mode: every hit costs twice as much HP. Heals are unchanged.",
-     kDamageTakenX2, 8, "Difficulty"},
+     kDamageTakenX2, 8, "Adventure/Difficulty"},
     {"Damage taken x0.5 (easy)",
      "Easy mode: every hit costs half as much HP. Heals are unchanged.",
-     kDamageTakenHalf, 8, "Difficulty"},
+     kDamageTakenHalf, 8, "Adventure/Difficulty"},
     {"Slow XP curve (Hard Way)",
      "Every experience gain counts half, closer to the Hard Way rebalance.",
-     kExpSlow, 8, "Difficulty"},
+     kExpSlow, 8, "Adventure/Difficulty"},
 };
 
 // In-game Editor: numeric fields the player can read and change directly.
@@ -226,9 +228,23 @@ void configure_game(gbarecomp::RunOptions& opts, bool mobile) {
     opts.ui_spanish_text = kUiTextEs;
     opts.ui_spanish_text_count = sizeof(kUiTextEs) / sizeof(kUiTextEs[0]);
     static const char* const kMenuSections[] = {
-        "Game", "Display", "Graphics", "Audio", "Difficulty", "Cheats", "Editor"};
+        "Game", "Adventure", "Display", "Graphics", "Audio", "Cheats", "Editor"};
     opts.menu_section_order = kMenuSections;
     opts.menu_section_order_count = 7;
+    namespace aids = buus_fury::aids;
+    opts.ui_extra_items = aids::menu_items();
+    opts.ui_extra_item_count = aids::menu_item_count();
+    opts.ui_get = &aids::menu_get;
+    opts.ui_set = &aids::menu_set;
+    opts.ui_enabled = &aids::menu_enabled;
+    opts.ui_get_text = &aids::menu_text;
+    opts.host_overlay = &aids::draw;
+    opts.area_id = &aids::area_id;
+    opts.in_play = &aids::in_play;
+    opts.fast_forward_request = &aids::wants_fast_forward;
+    opts.extend_rom = &buus_fury::outfits::extend_rom;
+    opts.menu_view_modes = true;
+    opts.menu_fast_saving = true;
     opts.menu_star_sections = true;
     opts.num_builtin_rom_sha1_alts = 2;
     opts.mod_game_id = "dragon-ball-z-buus-fury-us";

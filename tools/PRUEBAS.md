@@ -311,3 +311,7 @@ Parte de una copia de la partida del instituto. Se pueden usar guardados de una 
 El Piloto 14 continúa tras el aterrizaje. Otros 9551 fotogramas comprueban la conversación en casa de Bulma, la salida a buscar el objeto, el aviso de la cápsula 2402, el reloj del Gran Saiyaman y la nueva misión de combatir el crimen. Con el Piloto 13 se debe usar `--flight-only`. Hasta la nueva misión se reproducen 21 264 fotogramas por idioma. El vuelo va seguido de cinco tramos encadenados por sus estados y sin escrituras en la partida. A continuación se vuelve por aire a Ciudad Satán, se comprueba la transformación y se disputa el combate. Los enemigos se mueven de forma distinta al cambiar de idioma. La prueba usa secuencias de combate separadas y exige el mismo resultado. En ambos casos se comprueban los tres puntos de atributos, el guardado y la recarga desde el título.
 
 La ruta completa suma 27 979 fotogramas en español y 27 795 en inglés. `hero_path` indica la ruta de la nueva partida respecto a la carpeta del informe. Verificar `hero_save` antes de usarla en otra compilación. Añadir `--package paquete` para repetir la última recarga con el ZIP de Windows en los tres anchos.
+
+## Trajes y textos del menú
+
+`g++ -std=c++20 -O2 -Isrc tools/test_outfits.cpp src/outfits.cpp -o outfits.exe` y ejecutarlo con cada ROM admitida. Recorre todos los dibujos de los cinco personajes en todos los trajes y comprueba que la ROM original no cambia. `python -B tools/test_ui_text.py` falla si una fila, un aviso o una elección no tiene español.

@@ -15,4 +15,7 @@ void install_extended_view(std::uint32_t extra_left,
 // hooks installed at every view width, including the faithful 240px view.
 void frame_start(const gbarecomp::ExtendedViewFrameInfo* frame);
 
+// Ordinary play on a walkable map: no menu, no cinematic screen.
+bool walkable_field();
+
 }  // namespace buus_fury

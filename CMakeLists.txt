@@ -8,6 +8,8 @@ gbarecomp_add_game(DragonBallZBuusFuryRecomp
     THEME recomp/launcher/theme.ini
     SOURCES src/main.cpp
         src/buus_fury_extended_view.cpp
+        src/gameplay_aids.cpp
+        src/outfits.cpp
         src/mods/buus_fury_adaptive_view_plugin.cpp)
 
 # Omit the MinGW COFF symbol table from release packages. Keep symbols in

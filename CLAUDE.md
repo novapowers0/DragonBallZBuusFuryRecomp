@@ -133,3 +133,19 @@ priority.
 17. Colours: only two choices, Emulator (`raw`, default) and Original GBA
     (`frontlit`), saved as `screen` in config.ini. Starts without the launcher
     read them from there unless a display option is on the command line.
+18. Outfits (src/outfits.*): extend_rom() always appends the added drawings at
+    ROM offset 0x00B00000, whatever is chosen, and stays below 16 MB (EEPROM).
+    Save states hold pointers into that area: never reorder or resize what is
+    already there, only append. The definition pointer is translated on every
+    32-bit read (sprite_read), so a change shows at once and nothing is written.
+    tools/test_outfits.cpp checks every frame; run it with each accepted dump.
+19. Gameplay aids (src/gameplay_aids.*) only read the game and draw through
+    HostOverlay. All off by default. Enemy list 0x03001BB0; x is the left foot,
+    so centre at +8. The game already shows its own damage numbers.
+20. Menu choices are kept in config.ini: shared ones in [Launcher], this menu's
+    and `game.*` in [Options]. Cheats are never kept. Replays and captures
+    ignore them, so test an option live, not with GBARECOMP_INPUT_REPLAY.
+21. Cheats that scale a gain reseed when a state or save is loaded and while
+    in_play() is false; without it a load multiplied the existing EXP and HP.
+    Buttons still down when the menu closes stay hidden from the game until
+    released (host_window.cpp, menu_held_keys).

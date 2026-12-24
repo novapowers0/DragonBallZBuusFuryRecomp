@@ -50,9 +50,19 @@ def test_every_menu_string_has_spanish():
     game = [s for s in game if not re.match(r"[0-9A-F]{8} [0-9A-F]{4}", s)]
     game += strings(between(main, "kMenuSections[] = {", "};"))
     runtime = read("gbarecomp/src/runtime/runtime.cpp")
-    rows = between(runtime, "RecompRuntimeUiItem slot_item", "runtime_ui_config.extra_items ")
+    rows = between(runtime, "RecompRuntimeUiItem colors_item", "runtime_ui_config.extra_items ")
     shared_rows = re.findall(r"\.(?:label|description|section)\s*=\s*((?:\"(?:[^\"\\]|\\.)*\"\s*)+);", rows)
     game += [text for row in shared_rows for text in strings(row)]
+    notices = re.findall(r'ui_(?:tr|en)\(("(?:[^"\\]|\\.)*")', runtime)
+    game += [text for notice in notices for text in strings(notice)]
+    for choices in re.findall(r"const char\* const k\w*Choices\[\] = \{(.*?)\};", runtime, re.S):
+        game += strings(choices)
+
+    aids = read("src/gameplay_aids.cpp")
+    helps = strings(between(aids, "kHealthChoices[] = {", "kOutfitKeys[] = {"))
+    helps += strings(between(aids, "kItems[] = {", "\n};"))
+    helps += strings(" ; ".join(re.findall(r'\btr\(("[^"]*")\)', aids)))
+    game += [s for s in helps if not re.match(r"(game|info)\.", s)]
 
     for manifest in sorted(ROOT.glob("mods/preloaded/packages/*/*/manifest.toml")):
         data = tomllib.loads(manifest.read_text(encoding="utf-8"))
@@ -60,11 +70,12 @@ def test_every_menu_string_has_spanish():
         game += [f[k] for f in data["feature"] for k in ("name", "description", "group")]
 
     missing = sorted({part for text in game
-                      for part in (text.split("/") if text.startswith("Cheats/") else [text])
+                      for part in (text.split("/") if text.startswith(("Cheats/", "Adventure/")) else [text])
                       if part not in known})
-    assert len(game) > 60 and len(shared_rows) > 15, "the sources moved; update this check"
+    assert len(game) > 60 and len(shared_rows) > 15 and len(notices) > 15 and len(helps) > 40, "the sources moved; update this check"
     assert not missing, "no Spanish for:\n  " + "\n  ".join(missing)
-    unused = sorted(own - set(game) - {"Characters"})
+    used = {part for text in game for part in text.split("/")} | set(game)
+    unused = sorted(own - used)
     assert not unused, "translated but no longer in the menu:\n  " + "\n  ".join(unused)
 
 

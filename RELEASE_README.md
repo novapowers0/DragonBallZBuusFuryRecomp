@@ -40,7 +40,7 @@ archivos de tu copia legal.
 
 **Menú del juego rehecho (Start + Select)**
 - Diseño propio con los colores del juego, letra nítida a cualquier tamaño de
-  ventana y siete secciones: Partida, Pantalla, Imagen, Sonido, Dificultad,
+  ventana y siete secciones: Partida, Aventura, Pantalla, Imagen, Sonido,
   Trucos y Editor.
 - Interruptores, barras con valor y una línea de ayuda por opción. Mantener
   pulsada una dirección acelera los valores grandes. Funciona igual con mando,
@@ -48,6 +48,27 @@ archivos de tu copia legal.
 - **En español si juegas con la traducción**, y en inglés con las ROM USA.
 - Las opciones que cambian la partida al guardar lo avisan. Salir del juego
   pide confirmarlo.
+
+**Comodidad (nuevo)**
+- **Trajes**: Goku, Goten, Trunks y Vegeta en seis colores; Gohan con ropa de
+  instituto, túnica de Kaio, traje naranja o Gran Saiyaman, con y sin casco. El
+  cambio se ve al momento y no toca la partida (Aventura → Trajes).
+- **Vida de los enemigos** sobre su cabeza: siempre o solo al herirlos.
+- **Correr siempre** sin mantener L, y **escenas rápidas** al mantener Select.
+- **Progreso**: nivel y experiencia que falta para los cinco personajes, y qué
+  piezas de la sala de exposiciones no llevas.
+- **Volver a la entrada de la zona** y **deshacer la última carga**.
+- **Guardado rápido**: el juego se acelera mientras escribe la partida.
+- Teclas nuevas: **F11** guarda estado, **F12** lo carga y **F10** hace una foto.
+  Se cambian en el lanzador.
+- Avisos en pantalla al guardar, cargar, rebobinar o cambiar el volumen. Cada
+  ranura dice cuándo se guardó.
+- **Modo de vista** (original, 16:9 o adaptable) desde el menú, **relleno nítido**
+  sin bordes negros y **rejilla de píxeles**.
+- El avance rápido puede activarse con una sola pulsación.
+- Lo que eliges en el menú **se recuerda** al volver a abrir. Los trucos no.
+- **Preparar un aviso de fallo**: crea una carpeta con foto, estado y versión.
+  No envía nada.
 
 **Lanzador y ventana**
 - Lanzador en español al elegir **ES**, ahora también en los mods y los
@@ -78,6 +99,10 @@ archivos de tu copia legal.
 **Partida**
 - Más código del juego compilado de antemano, con lo encontrado al recorrer la
   historia hasta la nave de Babidi.
+- Cargar una partida con un truco de «experiencia» encendido ya no multiplica la
+  experiencia que ya tenías.
+- Una escena muy larga en el modo de emergencia ya no cierra el juego.
+- Elegir una opción del menú con Enter ya no pulsa Start en el juego.
 - El avance con Select ya no se atasca en la escena de la colina ni en los
   primeros diálogos a 240x160.
 - `GBARECOMP_BF_SHORTCUTS=0` apaga los atajos añadidos (texto con Select, turbo
@@ -89,12 +114,33 @@ Los cambios de la v0.1.0 están en el [repositorio](https://github.com/novapower
 
 **Rebuilt in-game menu (Start + Select)**
 - Its own look in the game's colours, crisp text at any window size, and seven
-  sections: Game, Display, Graphics, Audio, Difficulty, Cheats and Editor.
+  sections: Game, Adventure, Display, Graphics, Audio, Cheats and Editor.
 - Switches, value bars and one line of help per option. Holding a direction
   speeds up large values. It works the same with a pad, keyboard or mouse.
 - **In Spanish when you play the Spanish translation**, in English with the USA
   ROMs.
 - Options that stay in your save say so. Quitting the game asks you to confirm.
+
+**Comfort (new)**
+- **Outfits**: Goku, Goten, Trunks and Vegeta in six colours; Gohan in school
+  clothes, Kai robe, orange gi or as the Great Saiyaman, with or without helmet.
+  The change shows at once and never touches the save (Adventure → Outfits).
+- **Enemy health** over their heads: always, or only once hurt.
+- **Always run** without holding L, and **fast scenes** while holding Select.
+- **Progress**: level and experience to go for the five characters, and which
+  Exhibit Hall pieces you do not carry.
+- **Back to the area entrance** and **undo last load**.
+- **Fast saving**: the game speeds up while it writes your save.
+- New keys: **F11** saves a state, **F12** loads it and **F10** takes a picture.
+  Change them in the launcher.
+- On-screen notices when you save, load, rewind or change the volume. Each slot
+  says when it was saved.
+- **View mode** (native, 16:9 or adaptive) from the menu, **sharp fill** without
+  black borders, and a **pixel grid**.
+- Fast-forward can be a single press instead of a hold.
+- Your menu choices **are remembered** next time. Cheats are not.
+- **Prepare a problem report**: makes a folder with a picture, a state and the
+  version. Nothing is sent.
 
 **Launcher and window**
 - The launcher is in Spanish when you pick **ES**, now including mods and
@@ -126,6 +172,10 @@ Los cambios de la v0.1.0 están en el [repositorio](https://github.com/novapower
 **Playing**
 - More of the game's code is compiled ahead of time, from walking the story up
   to Babidi's ship.
+- Loading a save with an "EXP" multiplier on no longer multiplies the experience
+  you already had.
+- A very long scene in the emergency mode no longer closes the game.
+- Choosing a menu row with Enter no longer presses Start in the game.
 - Select auto-advance no longer gets stuck on the hillside scene or in the
   first dialogues at 240x160.
 - `GBARECOMP_BF_SHORTCUTS=0` turns off the added shortcuts (Select text, L

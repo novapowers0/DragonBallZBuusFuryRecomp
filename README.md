@@ -42,12 +42,33 @@ License 1.0.0 (see [`LICENSE`](LICENSE)).
 
 **Rebuilt in-game menu (Start + Select)**
 - Its own look in the game's colours, crisp text at any window size, and seven
-  sections: Game, Display, Graphics, Audio, Difficulty, Cheats and Editor.
+  sections: Game, Adventure, Display, Graphics, Audio, Cheats and Editor.
 - Switches, value bars and one line of help per option. Holding a direction
   speeds up large values. It works the same with a pad, keyboard or mouse.
 - **In Spanish when you play the Spanish translation**, in English with the USA
   ROMs.
 - Options that stay in your save say so. Quitting the game asks you to confirm.
+
+**Comfort (new)**
+- **Outfits**: Goku, Goten, Trunks and Vegeta in six colours; Gohan in school
+  clothes, Kai robe, orange gi or as the Great Saiyaman, with or without helmet.
+  The change shows at once and never touches the save (Adventure → Outfits).
+- **Enemy health** over their heads: always, or only once hurt.
+- **Always run** without holding L, and **fast scenes** while holding Select.
+- **Progress**: level and experience to go for the five characters, and which
+  Exhibit Hall pieces you do not carry.
+- **Back to the area entrance** and **undo last load**.
+- **Fast saving**: the game speeds up while it writes your save.
+- New keys: **F11** saves a state, **F12** loads it and **F10** takes a picture.
+  Change them in the launcher.
+- On-screen notices when you save, load, rewind or change the volume. Each slot
+  says when it was saved.
+- **View mode** (native, 16:9 or adaptive) from the menu, **sharp fill** without
+  black borders, and a **pixel grid**.
+- Fast-forward can be a single press instead of a hold.
+- Your menu choices **are remembered** next time. Cheats are not.
+- **Prepare a problem report**: makes a folder with a picture, a state and the
+  version. Nothing is sent.
 
 **Launcher and window**
 - The launcher is in Spanish when you pick **ES**, now including mods and
@@ -79,6 +100,10 @@ License 1.0.0 (see [`LICENSE`](LICENSE)).
 **Playing**
 - More of the game's code is compiled ahead of time, from walking the story up
   to Babidi's ship.
+- Loading a save with an "EXP" multiplier on no longer multiplies the experience
+  you already had.
+- A very long scene in the emergency mode no longer closes the game.
+- Choosing a menu row with Enter no longer presses Start in the game.
 - Select auto-advance no longer gets stuck on the hillside scene or in the
   first dialogues at 240x160.
 - `GBARECOMP_BF_SHORTCUTS=0` turns off the added shortcuts (Select text, L
