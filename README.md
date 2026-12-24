@@ -52,7 +52,8 @@ License 1.0.0 (see [`LICENSE`](LICENSE)).
 **Comfort (new)**
 - **Outfits**: Goku, Goten, Trunks and Vegeta in six colours; Gohan in school
   clothes, Kai robe, orange gi or as the Great Saiyaman, with or without helmet.
-  The change shows at once and never touches the save (Adventure → Outfits).
+  The change shows as soon as the character moves and never touches the save
+  (Adventure → Outfits).
 - **Enemy health** over their heads: always, or only once hurt.
 - **Always run** without holding L, and **fast scenes** while holding Select.
 - **Progress**: level and experience to go for the five characters, and which
@@ -193,10 +194,10 @@ EN/ES launcher, 100 % static coverage.
 
 **How far it has been checked.** The story has been played automatically, in
 stretches and on test builds, from the start to the inside of Babidi's ship
-(chapter 4), saving and reloading along the way. From there to the credits the game runs on the same engine, but nobody
-has certified a complete playthrough yet. **Save often and keep a copy of your
-`.sav`.** If something breaks, open an issue with the newest file in
-`diagnostics/replays/`.
+(chapter 4), saving and reloading along the way. From there to the credits the
+game runs on the same engine, but nobody has certified a complete playthrough
+yet. **Save often and keep a copy of your `.sav`.** If something breaks, open an
+issue with the newest file in `diagnostics/replays/`.
 
 ## Quick start
 
@@ -228,7 +229,8 @@ stays identical** with the mod off. Turn it on or off on the launcher's **Mods**
 | Select | Right Shift |
 | L / R | C / V |
 
-- **Shift+F1–F9**: save state · **F1–F9**: load state.
+- **F11**: save state · **F12**: load state · **F10**: take a picture.
+- **Shift+F1–F9** / **F1–F9**: save or load a given slot.
 - **Fast-forward** and **rewind**: from the in-game tools menu.
 - **Start + Select**: opens the in-game menu (tools, cheats and editor).
 - **Autosave**: automatic every 30 s while playing in a window.

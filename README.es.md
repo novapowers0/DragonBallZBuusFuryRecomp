@@ -54,7 +54,8 @@ License 1.0.0 (ver [`LICENSE`](LICENSE)).
 **Comodidad (nuevo)**
 - **Trajes**: Goku, Goten, Trunks y Vegeta en seis colores; Gohan con ropa de
   instituto, túnica de Kaio, traje naranja o Gran Saiyaman, con y sin casco. El
-  cambio se ve al momento y no toca la partida (Aventura → Trajes).
+  cambio se ve en cuanto el personaje se mueve y no toca la partida (Aventura →
+  Trajes).
 - **Vida de los enemigos** sobre su cabeza: siempre o solo al herirlos.
 - **Correr siempre** sin mantener L, y **escenas rápidas** al mantener Select.
 - **Progreso**: nivel y experiencia que falta para los cinco personajes, y qué
@@ -235,7 +236,8 @@ Se activa o desactiva en la página **Mods** del lanzador.
 | Select | Right Shift |
 | L / R | C / V |
 
-- **Shift+F1–F9**: guardar estado · **F1–F9**: cargar estado.
+- **F11**: guardar estado · **F12**: cargar estado · **F10**: hacer una foto.
+- **Shift+F1–F9** / **F1–F9**: guardar o cargar una ranura concreta.
 - **Avance rápido** y **rebobinado**: desde el menú de herramientas del juego.
 - **Start + Select**: abre el menú in-game (herramientas, cheats y editor).
 - **Autosave**: automático cada 30 s mientras juegas en ventana.

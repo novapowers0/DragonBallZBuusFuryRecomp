@@ -13,8 +13,9 @@ namespace {
 
 // Every sprite is found through one function, 0x0801713C: form -> graphics id
 // -> definition, from this table. The actor then keeps the pointer, so it is
-// translated each time it is read: a change shows at once, and a state saved
-// in one outfit follows the outfit chosen when it is loaded. A definition is {u8 slot count, ..., slot pointers at +0x54}; a slot is
+// translated each time it is read: a change shows on the next movement, and a
+// state saved in one outfit follows the outfit chosen when it is loaded. A
+// definition is {u8 slot count, ..., slot pointers at +0x54}; a slot is
 // {u32 frames, 4 frame pointers (S N W E) each}; a frame is {u32 pieces, box,
 // 12 bytes per piece ending in its graphics container}.
 constexpr std::uint32_t kDefinitions = 0x086B6BDCu - 4u * 10u;

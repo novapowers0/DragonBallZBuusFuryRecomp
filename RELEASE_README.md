@@ -52,7 +52,8 @@ archivos de tu copia legal.
 **Comodidad (nuevo)**
 - **Trajes**: Goku, Goten, Trunks y Vegeta en seis colores; Gohan con ropa de
   instituto, túnica de Kaio, traje naranja o Gran Saiyaman, con y sin casco. El
-  cambio se ve al momento y no toca la partida (Aventura → Trajes).
+  cambio se ve en cuanto el personaje se mueve y no toca la partida (Aventura →
+  Trajes).
 - **Vida de los enemigos** sobre su cabeza: siempre o solo al herirlos.
 - **Correr siempre** sin mantener L, y **escenas rápidas** al mantener Select.
 - **Progreso**: nivel y experiencia que falta para los cinco personajes, y qué
@@ -124,7 +125,8 @@ Los cambios de la v0.1.0 están en el [repositorio](https://github.com/novapower
 **Comfort (new)**
 - **Outfits**: Goku, Goten, Trunks and Vegeta in six colours; Gohan in school
   clothes, Kai robe, orange gi or as the Great Saiyaman, with or without helmet.
-  The change shows at once and never touches the save (Adventure → Outfits).
+  The change shows as soon as the character moves and never touches the save
+  (Adventure → Outfits).
 - **Enemy health** over their heads: always, or only once hurt.
 - **Always run** without holding L, and **fast scenes** while holding Select.
 - **Progress**: level and experience to go for the five characters, and which
@@ -198,10 +200,10 @@ incidencia con el archivo más reciente de `diagnostics/replays/`.
 
 **How far it has been checked.** The story has been played automatically, in
 stretches and on test builds, from the start to the inside of Babidi's ship
-(chapter 4), saving and reloading along the way. From there to the credits the game runs on the same engine, but nobody
-has certified a complete playthrough yet. **Save often and keep a copy of your
-`.sav`.** If something breaks, open an issue with the newest file in
-`diagnostics/replays/`.
+(chapter 4), saving and reloading along the way. From there to the credits the
+game runs on the same engine, but nobody has certified a complete playthrough
+yet. **Save often and keep a copy of your `.sav`.** If something breaks, open an
+issue with the newest file in `diagnostics/replays/`.
 
 ## Legal
 

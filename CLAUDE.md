@@ -137,7 +137,8 @@ priority.
     ROM offset 0x00B00000, whatever is chosen, and stays below 16 MB (EEPROM).
     Save states hold pointers into that area: never reorder or resize what is
     already there, only append. The definition pointer is translated on every
-    32-bit read (sprite_read), so a change shows at once and nothing is written.
+    32-bit read (sprite_read), so a change shows on the next movement and nothing is
+    written.
     tools/test_outfits.cpp checks every frame; run it with each accepted dump.
 19. Gameplay aids (src/gameplay_aids.*) only read the game and draw through
     HostOverlay. All off by default. Enemy list 0x03001BB0; x is the left foot,
