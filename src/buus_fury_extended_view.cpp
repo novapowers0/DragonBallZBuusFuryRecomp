@@ -16,6 +16,7 @@
 #include "runtime_arm.h"
 #include "runtime_bus_bridge.h"
 #include "title_margin_art.h"
+#include "field_scenery.h"
 
 extern "C" unsigned g_ws_active;
 extern "C" unsigned g_ws_extra_left;
@@ -460,11 +461,17 @@ bool field_object_valid(
         scale_y > 0u && scale_y <= 4096u;
 }
 
+// This cinematic has zero vertical scale. Identify its four layers during
+// the existing scan without admitting them as renderable field objects.
+bool g_intro_hillside = false;
+constexpr std::uint32_t kHillsideBackground = 0x082B8BC8u;
+
 void resolve_field_objects(gba::GbaBus* bus) {
     bool current = true;
     for (int layer = 0; layer < 4; ++layer)
         current &= field_object_valid(bus, g_field_objects[layer], layer);
     if (current) {
+        g_intro_hillside = false;
         g_last_scan_frame = g_resolve_frame;
         return;
     }
@@ -478,17 +485,26 @@ void resolve_field_objects(gba::GbaBus* bus) {
 
     for (std::uint32_t& object : g_field_objects)
         object = 0u;
+    unsigned hillside = 0;
     for (std::uint32_t offset = 0; offset + 0x4Cu <= 0x40000u;
          offset += 4u) {
         const std::uint32_t object = 0x02000000u + offset;
         if (ewram32(bus, object) != kFieldLayerVtable)
             continue;
         const unsigned layer = ewram32(bus, object + 4u) & 0xFFu;
+        // The background identifies this scene. All four layers pan
+        // horizontally at different speeds, with no vertical scroll.
+        if (layer < 4u && ewram32(bus, object + 0x40u) == 0u &&
+            ewram32(bus, object + 0x3Cu) != 0u &&
+            (layer != 3u || ewram32(bus, object + 8u) == kHillsideBackground))
+            hillside |= 1u << layer;
         if (layer < 4u &&
             field_object_valid(bus, object, static_cast<int>(layer))) {
             g_field_objects[layer] = object;
         }
     }
+    g_intro_hillside = hillside == 15u && !g_field_objects[0] && !g_field_objects[1] &&
+        !g_field_objects[2] && !g_field_objects[3];
 }
 
 // Some Webfoot dialogue/cutscene screens install only BG3 as a field layer,
@@ -530,9 +546,22 @@ bool field_scene_shape(gba::GbaBus* bus) {
     return true;
 }
 
+bool scenery_enabled() {
+    static const bool enabled = [] {
+        const char* setting = std::getenv("GBARECOMP_BF_SCENERY");
+        return !setting || *setting != '0';
+    }();
+    return enabled;
+}
+
+// The staircase outside the office hides BG2. Only its known resource
+// may opt into the wider renderer with that register layout.
+bool g_office_stairs = false;
+
 // A field scene that the widened renderer is extending.
 bool is_overworld(gba::GbaBus* bus) {
-    return g_ws_active && field_scene_shape(bus);
+    return g_ws_active && (field_scene_shape(bus) ||
+        (g_office_stairs && bus && bus->io().read16(0x000u) == 0x1B40u));
 }
 
 // Walkable field gameplay (not a single-chunk dialogue/cutscene screen), at
@@ -543,10 +572,15 @@ bool is_overworld(gba::GbaBus* bus) {
 bool walkable_field_now(gba::GbaBus* bus) {
     if (g_ws_active)
         return is_overworld(bus) && !g_single_chunk_bg3_scene;
-    if (!field_scene_shape(bus))
+    // At 240 px the renderer never sets the scene flag. Keep the keypad's
+    // Select auto-tap in sync with the same classification used for walking.
+    if (!field_scene_shape(bus)) {
+        g_single_chunk_bg3_scene = false;
         return false;
+    }
     g_resolve_frame = static_cast<std::uint32_t>(g_runtime_vblank_starts);
-    return !is_single_chunk_bg3_scene(bus);
+    g_single_chunk_bg3_scene = is_single_chunk_bg3_scene(bus);
+    return !g_single_chunk_bg3_scene;
 }
 
 bool field_entry_resolve(
@@ -612,22 +646,141 @@ bool field_entry_resolve(
     return true;
 }
 
+// A tile outside an authored scene may only borrow from the same layer.
+// All coordinates here are resource tiles, independent of the window and
+// camera. No writes to the GBA map, palette, collision grid or object list.
+int tile_phase(int n, int period) {
+    const int value = n % period;
+    return value < 0 ? value + period : value;
+}
+
+bool field_margin_entry(gba::GbaBus* bus, std::uint32_t object,
+                        int wx, int wy, std::uint16_t* out) {
+    const bool present = field_entry_resolve(bus, object, wx, wy, out);
+    if (present && *out != 0) return true;
+    if (!scenery_enabled() || wy < 0) return present;
+    const auto resource = ewram32(bus, object + 8u);
+    const int x = wx >= 0 ? wx / 8 : -1 - ((-1 - wx) / 8);
+    const int y = wy / 8;
+    const int columns = mem8(bus, resource + 0x14u) * 32;
+    const int rows = mem8(bus, resource + 0x15u) * 32;
+    if (columns == 0 || y >= rows || x < -15 || x >= columns + 15)
+        return present;
+    // Do not turn a missing or corrupt in-bounds chunk into new scenery.
+    if (!present && x >= 0 && x < columns) return false;
+    auto borrow = [&](int tx, int ty) {
+        std::uint16_t entry = 0;
+        if (tx < 0 || tx >= columns || ty < 0 || ty >= rows ||
+            !field_entry_resolve(bus, object, tx * 8, ty * 8, &entry) || !entry)
+            return present;
+        *out = entry;
+        return true;
+    };
+    switch (resource) {
+    case 0x0824BDD0u:
+    case 0x0824BA40u:
+        if (const auto tile = scenery::papaya_source(resource, x, y); tile.x >= 0)
+            return borrow(tile.x, tile.y);
+        break;
+    // Snake Way: the two parts of the road share a 38-tile arch.
+    // The sky scrolls independently: clouds have a 12-tile cadence.
+    case 0x0829A20Cu: if (x < 0) return borrow(x + 38, y); break;
+    case 0x0829A77Cu: if (x < 8) return borrow(x + 38, y); break;
+    case 0x0829B1F4u: if (x < 16) return borrow(16 + tile_phase(x - 16, 12), y); break;
+    case 0x0829B340u: if (x < 24) return borrow(24 + tile_phase(x, 12), y); break;
+    // Dragon head landing: the straight approach ends at three different
+    // offsets. Continue only the approach, never the head on BG0 or the
+    // tongue and stairs on the right. The underside has a longer period.
+    case 0x082987E0u:
+        if (x < 8 && y >= 22 && y <= 24)
+            return borrow(8 + tile_phase(x - 8, 3), y);
+        break;
+    case 0x08298CB8u:
+        if (x < 16 && y >= 12 && y <= 32)
+            return borrow(16 + tile_phase(x - 16, y < 29 ? 3 : 6), y);
+        break;
+    case 0x0829959Cu:
+        if (x < 24 || x >= 96) return borrow(24 + tile_phase(x - 24, 12), y);
+        break;
+    // Courtyard: continue the planting outside the perimeter wall. The
+    // last two columns of the final resource chunk are transparent padding.
+    case 0x08295A74u:
+        if (x >= 94 && y < 53) return borrow(80 + tile_phase(x, 8), 40 + tile_phase(y, 8));
+        break;
+    // Beyond the courtyard wall, a separate crown uses the same canopy
+    // as the south garden. Leave a strip of grass by the masonry.
+    case 0x08294CC8u:
+        if (x >= 79 && x < 89 && y >= 26 && y < 34)
+            return borrow(x - 11, y + 11);
+        break;
+    case 0x08271878u:
+    case 0x08271520u:
+        if (const auto tile = scenery::campus_source(resource, x, y); tile.x >= 0)
+            return borrow(tile.x, tile.y);
+        break;
+    case 0x08286CFCu:
+    case 0x082873C8u:
+    case 0x082862E4u:
+    case 0x08286728u:
+    case 0x08284F9Cu:
+    case 0x08285A10u:
+    case 0x08283830u:
+    case 0x08283D90u:
+        if (const auto tile = scenery::district_source(resource, x, y); tile.x >= 0)
+            return borrow(tile.x, tile.y);
+        break;
+    case 0x08287AACu:
+    case 0x082882FCu:
+    case 0x08288CB8u:
+    case 0x08292C88u:
+    case 0x082932D0u:
+    case 0x0829213Cu:
+    case 0x08292680u:
+    case 0x08291750u:
+    case 0x08291B38u:
+        if (const auto tile = scenery::training_source(resource, x, y); tile.x >= 0)
+            return borrow(tile.x, tile.y);
+        break;
+    // West City: stagger the overlapping canopy rows by half a crown.
+    // Use only the uninterrupted tree belt, never the bench or save pad.
+    case 0x082685F0u:
+        if (x < 0 && y >= 52 && y < 90)
+            return borrow(10 + tile_phase(x + ((y / 5) % 2 == 0 ? 5 : 0), 10),
+                          85 + y % 5);
+        break;
+    case 0x0826A1CCu:
+        if (x < 24 && y >= 77 && y < 114)
+            return borrow(24 + tile_phase(x, 8), 108 + tile_phase(y, 4));
+        break;
+    }
+    // Unknown maps only inherit recurring background terrain. The first
+    // and last chunk may contain empty tile padding around the artwork.
+    if ((ewram32(bus, object + 4u) & 255u) == 3u && columns > 32 &&
+        (x < 32 || x >= columns - 32) &&
+        scenery::continue_strip(x, y, columns, rows,
+            [&](int tx, int ty, std::uint16_t* tile) {
+                return field_entry_resolve(bus, object, tx * 8, ty * 8, tile);
+            }, out))
+        return true;
+    return present;
+}
+
 // Margin tile-entry memo wrapper (see g_field_tile_cache). Resolving the same
 // (layer, world tile) more than once in a composed frame returns the memoized
-// result; the range guard stays here so an out-of-range coordinate never
-// touches the cache.
+// result; negative positions use floor division so tiles on the left
+// remain distinct across the origin.
 bool field_entry(
     gba::GbaBus* bus, std::uint32_t object, int world_x, int world_y,
     std::uint16_t* out_entry) {
-    if (!bus || !out_entry || world_x < 0 || world_y < 0)
+    if (!bus || !out_entry || world_y < 0)
         return false;
     static const bool cache_enabled = []() {
         const char* v = std::getenv("GBARECOMP_MARGIN_CACHE");
         return !(v && v[0] == '0');
     }();
     if (!cache_enabled)
-        return field_entry_resolve(bus, object, world_x, world_y, out_entry);
-    const std::int32_t tile_x = static_cast<std::int32_t>(world_x) >> 3;
+        return field_margin_entry(bus, object, world_x, world_y, out_entry);
+    const std::int32_t tile_x = world_x >= 0 ? world_x / 8 : -1 - ((-1 - world_x) / 8);
     const std::int32_t tile_y = static_cast<std::int32_t>(world_y) >> 3;
     const std::uint32_t hash =
         (object * 2654435761u) ^
@@ -643,7 +796,7 @@ bool field_entry(
         return true;
     }
     std::uint16_t entry = 0u;
-    const bool ok = field_entry_resolve(bus, object, world_x, world_y, &entry);
+    const bool ok = field_margin_entry(bus, object, world_x, world_y, &entry);
     slot.generation = g_resolve_frame;
     slot.object = object;
     slot.tile_x = tile_x;
@@ -836,19 +989,29 @@ extern "C" int buus_fury_bg_x_provider(
     if (g_census_file && output_x == 0 && screen_y == 0)
         census_frame(bus);
 
+    const bool frame_start_pixel = bg == 3 && output_x == 0 && screen_y == 0;
+    bool scanned_stairs = false;
+    if (frame_start_pixel) {
+        g_office_stairs = false;
+        if (g_ws_active && bus && bus->io().read16(0x000u) == 0x1B40u && scenery_enabled()) {
+            ++g_resolve_frame;
+            resolve_field_objects(bus);
+            scanned_stairs = true;
+            const auto background = g_field_objects[3];
+            g_office_stairs = background && ewram32(bus, background + 8u) == 0x08296C70u;
+        }
+    }
     if (!is_overworld(bus))
         return 0;
 
     // Rendering visits BG3 first and begins at output (0,0). Refresh the
     // per-frame framing state once per composed frame rather than rescanning
     // resource bounds in this per-pixel callback.
-    if (bg == 3 && output_x == 0 && screen_y == 0) {
-        // Once-per-frame bookkeeping, at the first BG3 output pixel.
-        // resolve_field_objects() is gated to once per frame, so calling it
-        // here is free.
-        resolve_field_objects(bus);
+    if (frame_start_pixel) {
+        // Advance before resolving to keep the first lookup and all margin
+        // reads in the same generation even when a layer is absent.
+        if (!scanned_stairs) ++g_resolve_frame;
         g_single_chunk_bg3_scene = is_single_chunk_bg3_scene(bus);
-        ++g_resolve_frame;
         g_previous_obj_x = g_current_obj_x;
         g_current_obj_x = {};
         if (++g_obj_x_generation == 0) {
@@ -1339,6 +1502,7 @@ constexpr std::uint32_t kCharacterStride = 0x68u;
 constexpr std::uint32_t kFusionDurationOffset = 0x08u;
 constexpr std::uint32_t kFailedFusionFrames = 1800u;
 bool g_fusion_guard = true;
+bool g_shortcuts = true;
 
 bool failed_fusion_active(gba::GbaBus* bus) {
     const std::uint32_t slot = mem8(bus, kControlledSlot);
@@ -1425,6 +1589,13 @@ extern "C" int buus_fury_bus_read_override(
         const std::uint32_t keys =
             (g_fusion_guard && (original & 0x001u) == 0u &&
              failed_fusion_active(bus)) ? (original | 0x001u) : original;
+        // Preserve the original keypad state in the faithful profile.
+        // Keep the save-safety guards independent of optional shortcuts.
+        if (!g_shortcuts) {
+            if (keys == original) return 0;
+            *out_value = keys;
+            return 1;
+        }
         const bool walkable_field = walkable_field_now(bus);
         // Once-per-frame bookkeeping: refresh the movement-turbo target. In
         // walkable field gameplay a held L boosts the hero's walking step
@@ -1438,10 +1609,10 @@ extern "C" int buus_fury_bus_read_override(
         // frame to be consumed by the callee's pop{pc}).
         if (g_song_cycle_request != 0)
             sound_test_service(bus);
-        if ((original & 0x004u) == 0u && !walkable_field &&
-            (g_runtime_vblank_starts % 20ull) < 2ull) {
+        if ((original & 0x004u) == 0u && (g_runtime_vblank_starts % 20ull) < 2ull &&
+            (!walkable_field || g_intro_hillside)) {
             const std::uint32_t button =
-                g_single_chunk_bg3_scene ? 0x0002u : 0x0001u;
+                (g_single_chunk_bg3_scene || walkable_field) ? 0x0002u : 0x0001u;
             *out_value = keys & ~button;
             return 1;
         }
@@ -1476,8 +1647,14 @@ extern "C" int buus_fury_bus_read_override(
     // Widen only the visibility bounds the actor renderer uses, leaving the
     // camera, streaming and actor coordinates byte-for-byte native. The native
     // viewport is always centred, so the margins are symmetric extra reach.
+    // In the training field and mansion courtyard an extra actor draw
+    // can push a keypad poll into the next VBlank. Keep one tile of
+    // overlap for split sprites. Use the existing BG3 cache only.
+    const auto background = g_field_objects[3];
+    const auto resource = background ? ewram32(bus, background + 8u) : 0u;
+    const int extension = (resource == 0x082932D0u || resource == 0x08295A74u)
+        ? 8 : kActorCullPadding;
     if (visibility_left && address == kCameraLeft) {
-        const int extension = kActorCullPadding;
         // Clamp the left bound at 0 instead of subtracting into uint32
         // underflow. At the world's left edge (the start of a new game) the
         // native camera rect begins near 0; a wrapped bound makes the actor
@@ -1488,7 +1665,6 @@ extern "C" int buus_fury_bus_read_override(
         return 1;
     }
     if (visibility_right && address == kCameraRight) {
-        const int extension = kActorCullPadding;
         *out_value = original + static_cast<std::uint32_t>(extension);
         return 1;
     }
@@ -1767,6 +1943,9 @@ void install_gameplay_hooks() {
     g_song_cycle_request = 0;
     g_song_prev_keys = 0x3FFu;
     g_song_last_index = -1;
+    const char* shortcuts = std::getenv("GBARECOMP_BF_SHORTCUTS");
+    g_shortcuts = !(shortcuts && shortcuts[0] == '0');
+    std::fprintf(stderr, "[buus-fury] gameplay_shortcuts=%s\n", g_shortcuts ? "on" : "off");
     const char* waypoints = std::getenv("GBARECOMP_BF_WAYPOINTS");
     g_waypoint_feature = waypoints && waypoints[0] && waypoints[0] != '0';
     const char* item_guard = std::getenv("GBARECOMP_BF_ITEM_GUARD");
@@ -1790,6 +1969,10 @@ void install_extended_view(std::uint32_t, std::uint32_t) {
         object = 0u;
     g_decoded_chunks.clear();
     g_resolve_frame = 0;
+    g_office_stairs = false;
+    g_intro_hillside = false;
+    g_single_chunk_bg3_scene = false;
+    for (auto& tile : g_field_tile_cache) tile = {};
     g_last_scan_frame = std::numeric_limits<std::uint32_t>::max();
     g_previous_obj_x = {};
     g_current_obj_x = {};
@@ -1838,8 +2021,7 @@ void install_extended_view(std::uint32_t, std::uint32_t) {
     std::fprintf(stderr,
         "[buus-fury:view] authored BG0..BG3 field continuation + centred native "
         "viewport + exact chunk decode + edge HUD + expanded actor "
-        "visibility + Select auto-advance + L-held movement turbo + "
-        "L+R+arrows music player + full-screen menu margins enabled%s\n",
+        "visibility + full-screen menu margins enabled%s\n",
         g_waypoint_feature ? " + West City waypoint" : "");
 }
 

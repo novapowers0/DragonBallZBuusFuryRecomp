@@ -2,14 +2,13 @@
 
 There are two places to find cheats. Everything starts disabled.
 
-**In-game Cheats menu** (press Start + Select while playing). It covers:
-- aids: max Zenie, infinite HP/EP, max EXP, infinite fusion time, all Dragon
+**In-game menu** (press Start + Select while playing):
+- Cheats: max Zenie, infinite HP/EP, max EXP, infinite fusion time, all Dragon
   Balls, and a Walk Anywhere test tool;
-- content: all story characters at save pads, and Gohan's unused Great
-  Saiyaman form with a preset that restores Super Saiyan;
-- dialogue speed: fast text (x3);
-- multipliers: EXP and Zenie x2/x4;
-- difficulty: damage taken x2 or x0.5, and a slow XP curve.
+- Cheats > Characters: all story characters at save pads, and Gohan's unused
+  Great Saiyaman form with an option that restores Super Saiyan;
+- Difficulty: EXP and Zenie x2/x4, damage taken x2 or x0.5, and a slow XP curve;
+- Game: fast text (x3).
 
 The menu also has an Editor for live values.
 

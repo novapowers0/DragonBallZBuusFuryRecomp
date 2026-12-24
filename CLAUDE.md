@@ -47,8 +47,8 @@ priority.
    on first launch — there is no loose cover.jpg to keep beside the exe. The
    cover path string must live in a std::string that outlives the launcher
    window (never `cover_out.string().c_str()` as a temporary — dangling).
-   Toggling ES also localizes the launcher UI via tr_ui() in launcher_imgui.cpp
-   (g_ui_lang mirrors s.language_index). The boot ROM for the committed
+   Toggling ES also localizes the launcher UI through recomp-ui's
+   launcher_i18n.cpp, the only translation table. The boot ROM for the committed
    language is authoritative; keep the identity gate intact. Regenerating
    cover_embedded.h requires re-running the byte-array generator over a fresh
    cover.jpg (FFD8 JPEG; see build note in the header). Mod version bumps
@@ -115,3 +115,21 @@ priority.
     regression uses the unattended capture (--capture-out/--capture-size/
     --exit-at-frame), as tools/regression_check.ps1 now does. SDL2.dll from
     MSYS2 is sdl2-compat and needs SDL3.dll beside the exe.
+14. In-game menu: rows come from gbarecomp (runtime.cpp), recomp-ui
+    (recomp_runtime_settings.c) and this game (main.cpp); recomp-ui's
+    runtime_ui_imgui.cpp only draws them. Rows stay in English and are
+    translated when drawn: shared strings in launcher_i18n.cpp, this game's in
+    src/ui_text_es.h. The menu's language follows the mounted ROM.
+    tools/test_ui_text.py fails when a row has no Spanish. Colours live in
+    recomp/launcher/theme.ini.
+15. Windows start-up (gbarecomp game_main.cpp): the process declares itself
+    per-monitor DPI aware because sdl2-compat ignores SDL2's hint, and
+    DirectInput gets 1.5 s to list pads before SDL starts. Some drivers take
+    40 s; then SDL_DIRECTINPUT_ENABLED=0 is set. Keep both before any SDL call.
+16. Paths: the exe carries recomp-ui's UTF-8 manifest (GbaGame.cmake adds it to
+    the game target, because the launcher is a library here). Without it the
+    game closes at start from a folder with accents. read_single_line() drops
+    remembered paths that are not UTF-8.
+17. Colours: only two choices, Emulator (`raw`, default) and Original GBA
+    (`frontlit`), saved as `screen` in config.ini. Starts without the launcher
+    read them from there unless a display option is on the command line.

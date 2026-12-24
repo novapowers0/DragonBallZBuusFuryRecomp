@@ -49,7 +49,7 @@ debug_port = 19889
 window_title = "DragonBallZBuusFuryRecomp"
 
 [video]
-screen = "frontlit"
+screen = "raw"
 view_width = 240
 resize_view = false
 
@@ -9698,3 +9698,1110 @@ note = "observed self-heal miss (item use, upstream build)"
 addr = 0x08016C34
 mode = "thumb"
 note = "observed self-heal miss (item use, upstream build)"
+
+[[extra_func]]
+addr = 0x0800E3CE
+mode = "thumb"
+note = "West City save pad, confirmed entry after POP at 0800E3CC (USA and Spanish)"
+
+[[extra_func]]
+addr = 0x0800F9A2
+mode = "thumb"
+note = "Chapter 1 training, observed Thumb entry (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800F9C2
+mode = "thumb"
+note = "Chapter 1 training, observed Thumb entry (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x080187A4
+mode = "thumb"
+note = "Chapter 1 training, observed Thumb entry (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08018950
+mode = "thumb"
+note = "Chapter 1 training, observed Thumb entry (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08018E4C
+mode = "thumb"
+note = "Chapter 1 training, observed Thumb entry (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x080295DC
+mode = "thumb"
+note = "Chapter 1 training, observed Thumb entry (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08029A40
+mode = "thumb"
+note = "Chapter 1 training, observed Thumb entry (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08029BE0
+mode = "thumb"
+note = "Chapter 1 training, observed Thumb entry (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802A03A
+mode = "thumb"
+note = "Chapter 1 training, observed Thumb entry (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08034306
+mode = "thumb"
+note = "Chapter 1 training, observed Thumb entry (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804EC8C
+mode = "thumb"
+note = "Chapter 1 training, observed Thumb entry (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804ECB0
+mode = "thumb"
+note = "Chapter 1 training, observed Thumb entry (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08003E46
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800421C
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08009904
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800A9B0
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800F740
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800F866
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800F9EE
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08018E5E
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08019268
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0801CBA0
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0801D046
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0801D09C
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08029988
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08029C90
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08029ED8
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802A00C
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0803BB00
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804ECD4
+mode = "thumb"
+note = "Chapter 1 training, nested call (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800C378
+mode = "thumb"
+note = "Chapter 1 training grounds and cave entrance (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08018820
+mode = "thumb"
+note = "Chapter 1 training grounds and cave entrance (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08018836
+mode = "thumb"
+note = "Chapter 1 training grounds and cave entrance (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0801971E
+mode = "thumb"
+note = "Chapter 1 training grounds and cave entrance (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08027C30
+mode = "thumb"
+note = "Chapter 1 training grounds and cave entrance (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08029B58
+mode = "thumb"
+note = "Chapter 1 training grounds and cave entrance (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08039854
+mode = "thumb"
+note = "Chapter 1 training grounds and cave entrance (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804F0A4
+mode = "thumb"
+note = "Chapter 1 training grounds and cave entrance (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800C532
+mode = "thumb"
+note = "Chapter 1 cave and tournament return (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800C574
+mode = "thumb"
+note = "Chapter 1 cave and tournament return (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800C628
+mode = "thumb"
+note = "Chapter 1 cave and tournament return (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0801BB08
+mode = "thumb"
+note = "Chapter 1 cave and tournament return (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802237C
+mode = "thumb"
+note = "Chapter 1 cave and tournament return (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0801D15C
+mode = "thumb"
+note = "Chapter 1 equipment menu after cave (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0801D294
+mode = "thumb"
+note = "Chapter 1 equipment menu after cave (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0801D420
+mode = "thumb"
+note = "Chapter 1 equipment menu after cave (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0801D576
+mode = "thumb"
+note = "Chapter 1 equipment menu after cave (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0801D25C
+mode = "thumb"
+note = "Chapter 1 equipment selection callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0801D27C
+mode = "thumb"
+note = "Chapter 1 equipment selection callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08029A60
+mode = "thumb"
+note = "Chapter 1 Other World tournament combat callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802B844
+mode = "thumb"
+note = "Chapter 1 Other World tournament combat callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802B88A
+mode = "thumb"
+note = "Chapter 1 Other World tournament combat callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802B89C
+mode = "thumb"
+note = "Chapter 1 Other World tournament combat callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804F384
+mode = "thumb"
+note = "Chapter 1 Other World tournament combat callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08010588
+mode = "thumb"
+note = "Chapter 1 Other World tournament combat callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802A7B4
+mode = "thumb"
+note = "Chapter 1 Other World tournament combat callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802E1BA
+mode = "thumb"
+note = "Chapter 1 Other World tournament combat callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802E1D8
+mode = "thumb"
+note = "Chapter 1 Other World tournament combat callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802E242
+mode = "thumb"
+note = "Chapter 1 Other World tournament combat callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802E254
+mode = "thumb"
+note = "Chapter 1 Other World tournament combat callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804F4C4
+mode = "thumb"
+note = "Chapter 1 Other World tournament combat callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08023CB8
+mode = "thumb"
+note = "Other World tournament ending and return home (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08023E28
+mode = "thumb"
+note = "Other World tournament ending and return home (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08023EE6
+mode = "thumb"
+note = "Other World tournament ending and return home (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x080071A6
+mode = "thumb"
+note = "East District 439 callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804F260
+mode = "thumb"
+note = "East District 439 callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08026588
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x080265D6
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x080265E8
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08027562
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08029E7C
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08029E9E
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08029EC0
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802AA1A
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x080379C8
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804EC08
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804ED98
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804EE5C
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804F124
+mode = "thumb"
+note = "East District forest combat (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08026B2C
+mode = "thumb"
+note = "East District forest projectiles (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802764E
+mode = "thumb"
+note = "East District forest projectiles (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800A692
+mode = "thumb"
+note = "East District forest save and enemy callbacks (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08026808
+mode = "thumb"
+note = "East District forest save and enemy callbacks (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08026856
+mode = "thumb"
+note = "East District forest save and enemy callbacks (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08026868
+mode = "thumb"
+note = "East District forest save and enemy callbacks (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0802776E
+mode = "thumb"
+note = "East District forest save and enemy callbacks (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804F1B0
+mode = "thumb"
+note = "East District forest save and enemy callbacks (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x080278E2
+mode = "thumb"
+note = "East District forest enemy contact (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08007752
+mode = "thumb"
+note = "Orange Star High School classroom (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08007B62
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800C254
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800CC6C
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800CC7A
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08010398
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x080103A6
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08010548
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0801056C
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08027A88
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08034124
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08034334
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08036EA4
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08039D98
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08039EB8
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08039EEC
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08046B38
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804F44C
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x080513A4
+mode = "thumb"
+note = "World map flight and West City landing (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08010574
+mode = "thumb"
+note = "Flight callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08039F08
+mode = "thumb"
+note = "Flight callback (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047808
+mode = "arm"
+note = "Computed ARM branch at 08047800, 8 groups of 3 instructions (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047814
+mode = "arm"
+note = "Computed ARM branch at 08047800, 8 groups of 3 instructions (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047820
+mode = "arm"
+note = "Computed ARM branch at 08047800, 8 groups of 3 instructions (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804782C
+mode = "arm"
+note = "Computed ARM branch at 08047800, 8 groups of 3 instructions (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047838
+mode = "arm"
+note = "Computed ARM branch at 08047800, 8 groups of 3 instructions (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047844
+mode = "arm"
+note = "Computed ARM branch at 08047800, 8 groups of 3 instructions (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047850
+mode = "arm"
+note = "Computed ARM branch at 08047800, 8 groups of 3 instructions (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0804785C
+mode = "arm"
+note = "Computed ARM branch at 08047800, 8 groups of 3 instructions (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047DC8
+mode = "arm"
+note = "Computed ARM branch at 08047DC0, unsigned indices 0 to 8 (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047DCC
+mode = "arm"
+note = "Computed ARM branch at 08047DC0, unsigned indices 0 to 8 (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047DD0
+mode = "arm"
+note = "Computed ARM branch at 08047DC0, unsigned indices 0 to 8 (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047DD4
+mode = "arm"
+note = "Computed ARM branch at 08047DC0, unsigned indices 0 to 8 (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047DD8
+mode = "arm"
+note = "Computed ARM branch at 08047DC0, unsigned indices 0 to 8 (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047DDC
+mode = "arm"
+note = "Computed ARM branch at 08047DC0, unsigned indices 0 to 8 (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047DE0
+mode = "arm"
+note = "Computed ARM branch at 08047DC0, unsigned indices 0 to 8 (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047DE4
+mode = "arm"
+note = "Computed ARM branch at 08047DC0, unsigned indices 0 to 8 (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08047DE8
+mode = "arm"
+note = "Computed ARM branch at 08047DC0, unsigned indices 0 to 8 (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x08007758
+mode = "thumb"
+note = "Capsule Corporation lobby and item pickup (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0800DD90
+mode = "thumb"
+note = "Capsule Corporation lobby and item pickup (USA and Spanish code matches)"
+
+[[extra_func]]
+addr = 0x0803CB44
+mode = "thumb"
+note = "Red Shark encounter, 0x0804B7F8 + 0, relative to the pair base (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0803CB50
+mode = "thumb"
+note = "Red Shark encounter, 0x0804B7F8 + 4, relative to the pair base (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0803CB82
+mode = "thumb"
+note = "Red Shark encounter, 0x0804A158 + 0, relative to the pair base (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0803CBD0
+mode = "thumb"
+note = "Red Shark encounter, 0x0804A158 + 4, relative to the pair base (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0803CD1E
+mode = "thumb"
+note = "Red Shark encounter, 0x0877C4C4, absolute pointer (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0804F188
+mode = "thumb"
+note = "Red Shark callback, fourth slot at 0x0804A164 relative to 0x0804A158, BX LR in USA and Spanish"
+
+[[extra_func]]
+addr = 0x08032824
+mode = "thumb"
+note = "Musaka Circus tank, relative callback at 0x08049E20 + 0 bytes (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08032A64
+mode = "thumb"
+note = "Musaka Circus tank, relative callback at 0x08049E20 + 4 bytes (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x080331EC
+mode = "thumb"
+note = "Musaka Circus tank, relative callback at 0x0804BDB8 + 20 bytes (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x080361B8
+mode = "thumb"
+note = "Musaka Circus tank, relative callback at 0x0804AD98 + 20 bytes (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0801CB38
+mode = "thumb"
+note = "Tank battle callback at 0x0804A38C, relative to 0x0804A368 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0801C9C4
+mode = "thumb"
+note = "Tank battle callback at 0x0804A390, relative to 0x0804A368 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802E278
+mode = "thumb"
+note = "Tank battle callback at 0x0804B7D4, relative to 0x0804B7D0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802E2F2
+mode = "thumb"
+note = "Tank battle callback at 0x08757374, absolute pointer (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08032F84
+mode = "thumb"
+note = "Tank battle callback at 0x08759250, absolute pointer (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x080333C4
+mode = "thumb"
+note = "Tank battle callback at 0x08710F0C, absolute pointer (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0804F184
+mode = "thumb"
+note = "Tank battle callback at 0x0804A144, relative to 0x0804A140 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08007168
+mode = "thumb"
+note = "Goku house scene flag check, pointer at 0x0804ACFC relative to 0x0804ACF4 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802968C
+mode = "thumb"
+note = "Eastern forest training, pointer at 0x086FFAB8 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0804EA0C
+mode = "thumb"
+note = "Eastern forest training, relative pointer at 0x0804BDD0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08033D9A
+mode = "thumb"
+note = "Goten training, pointer at 0x0804E034 relative to 0x0804E030 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08033E78
+mode = "thumb"
+note = "Goten training, pointer at 0x0804D6AC relative to 0x0804D6AC (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08033ED6
+mode = "thumb"
+note = "Goten training, pointer at 0x0804D6B0 relative to 0x0804D6AC (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08033EE8
+mode = "thumb"
+note = "Goten training, pointer at 0x087593BC (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08033FA4
+mode = "thumb"
+note = "Goten training, pointer at 0x0804CE78 relative to 0x0804CE50 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08035B94
+mode = "thumb"
+note = "Goten training, pointer at 0x08049270 relative to 0x08049264 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08033D84
+mode = "thumb"
+note = "Goten training initialization, relative entry at 0x0804E030 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0803388C
+mode = "thumb"
+note = "Goten sparring, pointer at 0x08049A10 relative to 0x08049A0C (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x080508E4
+mode = "thumb"
+note = "Goten sparring, pointer at 0x08049264 relative to 0x08049264 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08033308
+mode = "thumb"
+note = "Gravity room with Vegeta, pointer at 0x08049DCC relative to 0x08049DC8 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x080088E6
+mode = "thumb"
+note = "Flight to World Tournament, pointer at 0x080498B4 relative to 0x080498B0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08008924
+mode = "thumb"
+note = "Flight to World Tournament, pointer at 0x080498B8 relative to 0x080498B0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802BDF4
+mode = "thumb"
+note = "Flight to World Tournament, pointer at 0x0804DD0C relative to 0x0804DD08 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802BE5A
+mode = "thumb"
+note = "Flight to World Tournament, pointer at 0x0804DD10 relative to 0x0804DD08 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0800B5C2
+mode = "thumb"
+note = "Tournament preliminaries, pointer at 0x0804C088 relative to 0x0804C070 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0800B5CE
+mode = "thumb"
+note = "Tournament preliminaries, pointer at 0x0804C090 relative to 0x0804C070 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08030274
+mode = "thumb"
+note = "Tournament preliminaries, pointer at 0x0804D21C relative to 0x0804D20C (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x080303C4
+mode = "thumb"
+note = "Tournament preliminaries, pointer at 0x0804D8F4 relative to 0x0804D8F0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x080303DC
+mode = "thumb"
+note = "Tournament preliminaries, pointer at 0x0804D8F8 relative to 0x0804D8F0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08030404
+mode = "thumb"
+note = "Tournament preliminaries, pointer at 0x0804D918 relative to 0x0804D8F0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08030980
+mode = "thumb"
+note = "Tournament preliminaries, pointer at 0x0804AF88 relative to 0x0804AF78 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08030A2C
+mode = "thumb"
+note = "Tournament preliminaries, pointer at 0x0804D218 relative to 0x0804D20C (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08030AB0
+mode = "thumb"
+note = "Tournament preliminaries, pointer at 0x0804E104 relative to 0x0804E0FC (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0804EC24
+mode = "thumb"
+note = "Tournament preliminaries, pointer at 0x0804E100 relative to 0x0804E0FC (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08030A4C
+mode = "thumb"
+note = "Tournament preliminaries, pointer at 0x0804D214 relative to 0x0804D20C (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802CDE8
+mode = "thumb"
+note = "Adult tournament, Videl, pointer at 0x0804C674 relative to 0x0804C670 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0804F490
+mode = "thumb"
+note = "Adult tournament, Videl, pointer at 0x0804C67C relative to 0x0804C670 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802D090
+mode = "thumb"
+note = "Adult tournament, Videl, pointer at 0x0804CCF4 relative to 0x0804CCD4 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0804F9DC
+mode = "thumb"
+note = "Adult tournament, Videl, pointer at 0x0804CCE8 relative to 0x0804CCD4 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802F944
+mode = "thumb"
+note = "Tournament energy theft and pursuit, pointer at 0x0804C1F8 relative to 0x0804C1E4 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802FC52
+mode = "thumb"
+note = "Tournament energy theft and pursuit, pointer at 0x0804A178 relative to 0x0804A178 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802FC5C
+mode = "thumb"
+note = "Tournament energy theft and pursuit, pointer at 0x0804A17C relative to 0x0804A178 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802FC88
+mode = "thumb"
+note = "Tournament energy theft and pursuit, pointer at 0x0804A180 relative to 0x0804A178 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802C464
+mode = "thumb"
+note = "Tournament energy theft and pursuit, pointer at 0x0804B1D0 relative to 0x0804B1D0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802C4B2
+mode = "thumb"
+note = "Tournament energy theft and pursuit, pointer at 0x08754948 absolute (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802C4C8
+mode = "thumb"
+note = "Tournament energy theft and pursuit, pointer at 0x0804B1E0 relative to 0x0804B1E0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802C644
+mode = "thumb"
+note = "Tournament energy theft and pursuit, pointer at 0x0804B1E4 relative to 0x0804B1E0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0804F300
+mode = "thumb"
+note = "Tournament energy theft and pursuit, pointer at 0x0804B1DC relative to 0x0804B1D0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0800A01C
+mode = "thumb"
+note = "Tournament save menu, pointer at 0x0804B310 relative to 0x0804B308 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08018394
+mode = "thumb"
+note = "Gohan defeats both tournament attackers and follows Kibito, pointer at 0x0804B2CC relative to 0x0804B2C8 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802B97C
+mode = "thumb"
+note = "Gohan defeats both tournament attackers and follows Kibito, pointer at 0x0804DD34 relative to 0x0804DD30 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x080512E4
+mode = "thumb"
+note = "Southwest Forest character selection at the save circle, pointer at 0x0804A5E0 relative to 0x0804A5E0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802E97A
+mode = "thumb"
+note = "Southwest Forest character selection at the save circle, pointer at 0x0804A5E4 relative to 0x0804A5E0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802EB64
+mode = "thumb"
+note = "Southwest Forest character selection at the save circle, pointer at 0x0804A5E8 relative to 0x0804A5E0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802EB94
+mode = "thumb"
+note = "Southwest Forest character selection at the save circle, pointer at 0x0804A5EC relative to 0x0804A5E0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802EBA4
+mode = "thumb"
+note = "Southwest Forest character selection at the save circle, pointer at 0x0804A5F4 relative to 0x0804A5E0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802ECEA
+mode = "thumb"
+note = "Character selection cursor and confirmation, pointer at 0x0804A600 relative to 0x0804A5E0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802EC3E
+mode = "thumb"
+note = "Character selection cursor and confirmation, pointer at 0x0804A604 relative to 0x0804A5E0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08026CDA
+mode = "thumb"
+note = "Forest map, ranged fighter and item effects, pointer at 0x0804DA6C relative to 0x0804DA60 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08026D14
+mode = "thumb"
+note = "Forest map, ranged fighter and item effects, pointer at 0x0804DA70 relative to 0x0804DA60 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08026738
+mode = "thumb"
+note = "Forest map, ranged fighter and item effects, pointer at 0x0804BEA8 relative to 0x0804BE8C (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08029EC4
+mode = "thumb"
+note = "Forest map, ranged fighter and item effects, pointer at 0x08049E04 relative to 0x08049DDC (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802660C
+mode = "thumb"
+note = "Forest map, ranged fighter and item effects, pointer at 0x0804CC10 relative to 0x0804CC10 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08023F8A
+mode = "thumb"
+note = "Mountain Destroyer projectile and damage effects, pointer at 0x0804C708 relative to 0x0804C6FC (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08023FA8
+mode = "thumb"
+note = "Mountain Destroyer projectile and damage effects, pointer at 0x0804AD58 relative to 0x0804AD58 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08024024
+mode = "thumb"
+note = "Mountain Destroyer projectile and damage effects, pointer at 0x0804AEC0 relative to 0x0804AE98 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08027BCC
+mode = "thumb"
+note = "Babidi ship arrival and Dabura scene, pointer at 0x0804DCE8 relative to 0x0804DCE0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08027BCE
+mode = "thumb"
+note = "Babidi ship arrival and Dabura scene, pointer at 0x0804DCEC relative to 0x0804DCE0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08027BE6
+mode = "thumb"
+note = "Babidi ship arrival and Dabura scene, pointer at 0x0804DCE4 relative to 0x0804DCE0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08027D48
+mode = "thumb"
+note = "Babidi ship arrival and Dabura scene, pointer at 0x0804D25C relative to 0x0804D234 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802E568
+mode = "thumb"
+note = "Babidi ship arrival and Dabura scene, pointer at 0x0804AC84 relative to 0x0804AC5C (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0803C4DC
+mode = "thumb"
+note = "Babidi ship arrival and Dabura scene, pointer at 0x0804C418 relative to 0x0804C414 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0803C576
+mode = "thumb"
+note = "Babidi ship arrival and Dabura scene, pointer at 0x0804C41C relative to 0x0804C414 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0803C65C
+mode = "thumb"
+note = "Babidi ship arrival and Dabura scene, pointer at 0x0804C420 relative to 0x0804C414 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08016C0E
+mode = "thumb"
+note = "Inventory selection case 2, ADD PC at 0x08016AB8, 0x08016ABC + 2 * u16[0x08016AC0] in USA and Spanish"
+
+[[extra_func]]
+addr = 0x0802688C
+mode = "thumb"
+note = "Babidi ship crystal, pointer at 0x0804A134 relative to 0x0804A120 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802B684
+mode = "thumb"
+note = "Babidi ship crystal, pointer at 0x0804BCF0 relative to 0x0804BCF0 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802B6E4
+mode = "thumb"
+note = "Babidi ship crystal, pointer at 0x08752E9C absolute (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802B700
+mode = "thumb"
+note = "Babidi ship crystal, pointer at 0x08752EA8 absolute (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x0802B8B4
+mode = "thumb"
+note = "Babidi ship crystal, pointer at 0x08752EE0 absolute (USA and Spanish match)"
+
+# Mirrored from recomp-src/game.toml (2026-12-21): capsule-room ambush combo
+# (L at f_2826, then B at f_2851) bridged two genuine Thumb entries.
+[[extra_func]]
+addr = 0x0802163A
+mode = "thumb"
+note = "Capsule-room ambush miss (L then B), verified entry (push {r4,r5}); reached after 0x0802162E fall-through, switch on r4 (USA and Spanish match)"
+
+[[extra_func]]
+addr = 0x08021834
+mode = "thumb"
+note = "Capsule-room ambush miss (L then B), verified entry (push {r4,lr}); calls 0x08021762, returns 1 on success (USA and Spanish match)"

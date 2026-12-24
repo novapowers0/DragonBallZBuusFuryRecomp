@@ -12,7 +12,7 @@ original ARM code is statically recompiled and linked into a standalone
 executable with its own launcher and mod system. It is a real port, not an
 emulator.
 
-[![Version](https://img.shields.io/badge/version-v0.1.0-blue?style=flat-square)](../../releases)
+[![Version](https://img.shields.io/badge/version-v1.0.0-blue?style=flat-square)](../../releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=flat-square)](../../releases)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-lightgrey?style=flat-square)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/novapowers0/DragonBallZBuusFuryRecomp?style=flat-square&color=yellow)](https://github.com/novapowers0/DragonBallZBuusFuryRecomp)
@@ -25,7 +25,7 @@ emulator.
 | **Platform** | Windows x64 |
 | **Engine** | Game Boy Advance (gbarecomp) |
 | **Genre** | Action RPG |
-| **Version** | v0.1.0 (preview) |
+| **Version** | v1.0.0 |
 
 Copyright (c) 2026 **NovaPowers**. Released under the PolyForm Noncommercial
 License 1.0.0 (see [`LICENSE`](LICENSE)).
@@ -36,7 +36,56 @@ License 1.0.0 (see [`LICENSE`](LICENSE)).
 
 ---
 
-## What's new (v0.1.0 · NovaPowers Edition)
+## What's new (v1.0.0 · NovaPowers Edition)
+
+![In-game menu](docs/menu.png)
+
+**Rebuilt in-game menu (Start + Select)**
+- Its own look in the game's colours, crisp text at any window size, and seven
+  sections: Game, Display, Graphics, Audio, Difficulty, Cheats and Editor.
+- Switches, value bars and one line of help per option. Holding a direction
+  speeds up large values. It works the same with a pad, keyboard or mouse.
+- **In Spanish when you play the Spanish translation**, in English with the USA
+  ROMs.
+- Options that stay in your save say so. Quitting the game asks you to confirm.
+
+**Launcher and window**
+- The launcher is in Spanish when you pick **ES**, now including mods and
+  controls.
+- **Fast start** on PCs where Windows took 40 seconds or more to look for
+  controllers. If a generic pad stops showing up, set the variable
+  `SDL_DIRECTINPUT_ENABLED=1`.
+- Sharp picture and text with Windows scaling at 125 %, 150 % or more. They used
+  to look blurry.
+- The **ES** language button is no longer cut off at the edge.
+- If the ROM and `gba_bios.bin` are beside the game, the launcher uses them from
+  the first start.
+- The game starts from folders with accents or other alphabets, such as
+  `C:\Users\José`. It used to close at once.
+
+**Picture**
+- **Two colour modes**, in the launcher and in the in-game menu (Graphics →
+  Colors): **Emulator**, vivid, is the default; **Original GBA** is greyer, like
+  the console's own screen. The change is instant and remembered.
+
+**Widescreen**
+- Scenery now continues into margins that used to be black: Snake Way, King
+  Yemma's palace, West City, the high school, East District 439, the training
+  fields and Papaya Island, among others. It only borrows pieces of the same
+  map, and the 240x160 image does not change. `GBARECOMP_BF_SCENERY=0` turns it
+  off.
+- Tiles from a previous map no longer linger at the edges while the view moves.
+
+**Playing**
+- More of the game's code is compiled ahead of time, from walking the story up
+  to Babidi's ship.
+- Select auto-advance no longer gets stuck on the hillside scene or in the
+  first dialogues at 240x160.
+- `GBARECOMP_BF_SHORTCUTS=0` turns off the added shortcuts (Select text, L
+  turbo, L+R music) to play as on the cartridge.
+
+<details>
+<summary>What was new in v0.1.0</summary>
 
 This version catches up with the original project
 ([mstan/DragonBallZBuusFuryRecomp](https://github.com/mstan/DragonBallZBuusFuryRecomp)
@@ -72,6 +121,8 @@ player, menus and HUD to the edges, title-page art (opt-in), in-game Cheats
 menu with multipliers and Editor, Start+Select menu, fusion and Senzu fixes,
 EN/ES launcher, 100 % static coverage.
 
+</details>
+
 ## Highlights
 
 - **Adaptive widescreen** (optional mod): reveals real authored world in the
@@ -87,7 +138,7 @@ EN/ES launcher, 100 % static coverage.
 - **In-game menu with Start + Select**: opens the tools, cheats and editor
   without leaving the game.
 - **Fast boot**: skips the BIOS intro (reversible).
-- **Five screen colour profiles**: Raw, Unlit, Frontlit, Backlit and Classic.
+- **Two colour modes**: Emulator (vivid) and Original GBA (greyer).
 - **EN/ES launcher** with Spanish box art when the translation is detected.
 - **Fixed audio** (the original mixer's constant crackle) and multiplayer audio
   at the mixer's real rate.
@@ -115,10 +166,12 @@ EN/ES launcher, 100 % static coverage.
 
 ## Status
 
-**Experimental** preview. The USA version boots, plays its attract sequence and
-reaches gameplay; strict validation covers attract, gameplay and traversal with
-no interpreted instructions and no dispatch misses. The whole game has not been
-tested exhaustively, so **back up your saves**.
+**How far it has been checked.** The story has been played automatically, in
+stretches and on test builds, from the start to the inside of Babidi's ship
+(chapter 4), saving and reloading along the way. From there to the credits the game runs on the same engine, but nobody
+has certified a complete playthrough yet. **Save often and keep a copy of your
+`.sav`.** If something breaks, open an issue with the newest file in
+`diagnostics/replays/`.
 
 ## Quick start
 

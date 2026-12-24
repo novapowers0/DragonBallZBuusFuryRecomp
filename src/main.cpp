@@ -5,8 +5,11 @@
 
 #include "game_entry.h"
 #include "buus_fury_extended_view.h"
+#include "ui_text_es.h"
 
 namespace {
+
+using buus_fury::kUiTextEs;
 
 // Player-facing cheats: curated CodeBreaker Advance codes for this cart
 // (BG3E). Every one starts off; enabling one in the in-game "Cheats" menu
@@ -14,33 +17,32 @@ namespace {
 // they serve the USA dump and the Spanish translation alike.
 const gbarecomp::CheatPreset kCheats[] = {
     {"Max Zenie",
-     "Sets your money to 99,999,999.",
+     "Sets your money to 99,999,999. Stays once you save.",
      "8300155C E0FF\n8300155E 05F5",
-     "Cheats - Aids"},
+     "Cheats"},
     {"Infinite HP (all)",
-     "Keeps every character's HP and max HP at 9999.",
+     "Keeps every character's HP and max HP at 9999. Stays once you save.",
      "43001576 270F\n00000008 0068\n43001578 270F\n00000008 0068",
-     "Cheats - Aids"},
+     "Cheats"},
     {"Infinite EP (all)",
-     "Keeps every character's EP and max EP at 9999.",
+     "Keeps every character's EP and max EP at 9999. Stays once you save.",
      "4300157A 270F\n00000008 0068\n4300157C 270F\n00000008 0068",
-     "Cheats - Aids"},
+     "Cheats"},
     {"Max EXP (all)",
-     "Sets every character's EXP to its maximum.",
+     "Sets every character's EXP to its maximum. Stays once you save.",
      "43001584 C9FF\n00000008 0068\n43001586 3B9A\n00000008 0068",
-     "Cheats - Aids"},
+     "Cheats"},
     {"Infinite fusion time",
      "Holds the fusion timer so a fusion never runs out.",
      "83001840 466D",
-     "Cheats - Aids"},
+     "Cheats"},
     {"All Dragon Balls found",
      "Marks every Dragon Ball as collected. Turn it off and save after the "
      "Dragon Ball quest so the story keeps progressing.",
      "830010CA FFFF",
-     "Cheats - Aids"},
+     "Cheats"},
     {"Walk Anywhere (test tool)",
-     "Lets the character walk through walls so you can reach any area for "
-     "testing. Community CodeBreaker code for this cart.",
+     "Lets the character walk through walls. You can get stuck: save first.",
      "83001200 5908\n83001202 B43F\n83001204 4811\n83001206 6800\n"
      "83001208 2800\n8300120A D01B\n8300120C 21FF\n8300120E 23A1\n"
      "83001210 18C9\n83001212 1840\n83001214 2320\n83001216 6804\n"
@@ -54,7 +56,7 @@ const gbarecomp::CheatPreset kCheats[] = {
      "83001250 0130\n83001252 0400\n83001254 0C7C\n83001256 0300\n"
      "83000C70 2000\n83000C72 E59F\n83000C74 FF12\n83000C76 E12F\n"
      "83000C78 1201\n83000C7A 0300",
-     "Cheats - Aids"},
+     "Cheats"},
     // Extra content, verified in game (session 9) on the player's chapter-1
     // save and on a downloaded late-game save. Each character record is 0x68
     // bytes from 0x03001560; byte +0 is 3 when the character can be picked at
@@ -67,7 +69,7 @@ const gbarecomp::CheatPreset kCheats[] = {
      "Goku, Gohan, Goten, Trunks and Vegeta can be picked from any save pad "
      "(Switch Characters). Stays unlocked once you save.",
      "43001560 0003\n00000005 0068",
-     "Cheats - Content"},
+     "Cheats/Characters"},
     // Gohan's skill slot at 0x030015D6 holds Super Saiyan (0x14). The unused
     // Great Saiyaman form (0x12) is still in the game: the skill list shows
     // "Saiyaman" with its own icon and using it (L to pick, B to use) changes
@@ -76,15 +78,14 @@ const gbarecomp::CheatPreset kCheats[] = {
     // preset (0x14 is the stock value on every save checked).
     {"Gohan: Great Saiyaman form (unused)",
      "Swaps Gohan's Super Saiyan for the unfinished Great Saiyaman form left "
-     "in the game. If you save with it, enable 'Gohan: restore Super Saiyan' "
-     "once to get Super Saiyan back.",
+     "in the game. If you save with it, use the next row to undo it.",
      "330015D6 0012",
-     "Cheats - Content"},
+     "Cheats/Characters"},
     {"Gohan: restore Super Saiyan",
      "Puts Super Saiyan back in Gohan's skills (undoes the Great Saiyaman "
      "swap). Turn it off again afterwards.",
      "330015D6 0014",
-     "Cheats - Content"},
+     "Cheats/Characters"},
     // Dialogue text printing is paced by a per-character countdown in the
     // text engine (0x030038A4, observed counting 4..1 while printing): a
     // character prints when the countdown reaches zero. Re-asserting 1 every
@@ -96,7 +97,7 @@ const gbarecomp::CheatPreset kCheats[] = {
     {"Fast text (x3)",
      "Dialogue prints about three times as fast as the original pace.",
      "330038A4 0001",
-     "Cheats - Dialogue"},
+     "Game"},
 };
 
 // Gain multipliers: instead of pinning a value, these scale every gain the
@@ -157,46 +158,46 @@ const gbarecomp::CheatMultiplierTarget kExpSlow[] = {
 const gbarecomp::CheatMultiplierSpec kCheatMultipliers[] = {
     {"EXP x2 (all)",
      "Every experience gain counts double for all characters.",
-     kExpGainX2, 8, "Cheats - Multipliers"},
+     kExpGainX2, 8, "Difficulty"},
     {"EXP x4 (all)",
      "Every experience gain counts four times for all characters.",
-     kExpGainX4, 8, "Cheats - Multipliers"},
+     kExpGainX4, 8, "Difficulty"},
     {"Zenie x2",
      "Every Zenie you earn counts double. Spending and losses are unchanged.",
-     kZenieGainX2, 1, "Cheats - Multipliers"},
+     kZenieGainX2, 1, "Difficulty"},
     {"Zenie x4",
      "Every Zenie you earn counts four times. Spending and losses are "
      "unchanged.",
-     kZenieGainX4, 1, "Cheats - Multipliers"},
+     kZenieGainX4, 1, "Difficulty"},
     {"Damage taken x2 (hard)",
      "Hard mode: every hit costs twice as much HP. Heals are unchanged.",
-     kDamageTakenX2, 8, "Cheats - Difficulty"},
+     kDamageTakenX2, 8, "Difficulty"},
     {"Damage taken x0.5 (easy)",
      "Easy mode: every hit costs half as much HP. Heals are unchanged.",
-     kDamageTakenHalf, 8, "Cheats - Difficulty"},
+     kDamageTakenHalf, 8, "Difficulty"},
     {"Slow XP curve (Hard Way)",
      "Every experience gain counts half, closer to the Hard Way rebalance.",
-     kExpSlow, 8, "Cheats - Difficulty"},
+     kExpSlow, 8, "Difficulty"},
 };
 
 // In-game Editor: numeric fields the player can read and change directly.
 // Same shared BG3E RAM layout as the cheats (first character slot = the stat
 // block the cheat codes write first).
 const gbarecomp::GbaEditField kEditFields[] = {
-    {"Zenie", "Your money.", 0x0300155Cu, 32, 0, 99999999, 1000},
-    {"HP (slot 1)", "Current HP of the first character.",
+    {"Zenie", "Your money. Stays once you save.", 0x0300155Cu, 32, 0, 99999999, 1000},
+    {"HP (slot 1)", "Current HP of the first character. Stays once you save.",
      0x03001576u, 16, 0, 9999, 100},
-    {"Max HP (slot 1)", "Maximum HP of the first character.",
+    {"Max HP (slot 1)", "Maximum HP of the first character. Stays once you save.",
      0x03001578u, 16, 0, 9999, 100},
-    {"EP (slot 1)", "Current EP of the first character.",
+    {"EP (slot 1)", "Current EP of the first character. Stays once you save.",
      0x0300157Au, 16, 0, 9999, 100},
-    {"Max EP (slot 1)", "Maximum EP of the first character.",
+    {"Max EP (slot 1)", "Maximum EP of the first character. Stays once you save.",
      0x0300157Cu, 16, 0, 9999, 100},
-    {"EXP (slot 1)", "Experience of the first character.",
+    {"EXP (slot 1)", "Experience of the first character. Stays once you save.",
      0x03001584u, 32, 0, 999999999, 1000},
-    {"Attack (slot 1)", "Attack/strength of the first character.",
+    {"Attack (slot 1)", "Attack/strength of the first character. Stays once you save.",
      0x03001588u, 16, 0, 65535, 100},
-    {"Dragon Balls", "Dragon Ball flags (all found = 65535).",
+    {"Dragon Balls", "Dragon Ball flags (all found = 65535). Can stop the story: save a copy first.",
      0x030010CAu, 16, 0, 65535, 1},
 };
 
@@ -220,6 +221,15 @@ void configure_game(gbarecomp::RunOptions& opts, bool mobile) {
         "ee667f656f6c3a128b9d59c657b3686e58b23eb5",  // Spanish translation
     };
     opts.builtin_rom_sha1_alts = kAltRomSha1;
+    // The menus speak Spanish when the Spanish translation is the mounted ROM.
+    opts.ui_spanish_rom_sha1 = kAltRomSha1[1];
+    opts.ui_spanish_text = kUiTextEs;
+    opts.ui_spanish_text_count = sizeof(kUiTextEs) / sizeof(kUiTextEs[0]);
+    static const char* const kMenuSections[] = {
+        "Game", "Display", "Graphics", "Audio", "Difficulty", "Cheats", "Editor"};
+    opts.menu_section_order = kMenuSections;
+    opts.menu_section_order_count = 7;
+    opts.menu_star_sections = true;
     opts.num_builtin_rom_sha1_alts = 2;
     opts.mod_game_id = "dragon-ball-z-buus-fury-us";
     opts.mod_owns_adaptive_view = true;

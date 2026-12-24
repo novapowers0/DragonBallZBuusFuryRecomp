@@ -1,4 +1,4 @@
-# Dragon Ball Z: Buu's Fury Recomp — v0.1.0 (Release ejecutable · edición NovaPowers)
+# Dragon Ball Z: Buu's Fury Recomp — v1.0.0 (Release ejecutable · edición NovaPowers)
 
 Copyright (c) 2026 **NovaPowers**. Fork de
 [`mstan/DragonBallZBuusFuryRecomp`](https://github.com/mstan/DragonBallZBuusFuryRecomp),
@@ -35,57 +35,123 @@ archivos de tu copia legal.
 4. El **Adaptive Widescreen** viene activado en perfiles nuevos; en **Mods**
    puedes apagarlo para la vista fiel 240x160. Hace falta una tarjeta
    gráfica con OpenGL ES 3.
-5. Si el lanzador tarda en abrir (en algunos equipos Windows tarda en
-   detectar los mandos), espera: no hace falta volver a abrirlo.
 
-## Novedades de este release (v0.1.0)
+## Novedades de este release (v1.0.0)
 
-Esta versión se pone al día con el proyecto original
-([mstan/DragonBallZBuusFuryRecomp](https://github.com/mstan/DragonBallZBuusFuryRecomp)
-v0.0.12, 5 dic 2026) y con su motor, sin perder nada de lo que añade este
-fork. La versión salta a 0.1.0 para no confundirse con los números 0.0.x del
-original.
+**Menú del juego rehecho (Start + Select)**
+- Diseño propio con los colores del juego, letra nítida a cualquier tamaño de
+  ventana y siete secciones: Partida, Pantalla, Imagen, Sonido, Dificultad,
+  Trucos y Editor.
+- Interruptores, barras con valor y una línea de ayuda por opción. Mantener
+  pulsada una dirección acelera los valores grandes. Funciona igual con mando,
+  teclado y ratón.
+- **En español si juegas con la traducción**, y en inglés con las ROM USA.
+- Las opciones que cambian la partida al guardar lo avisan. Salir del juego
+  pide confirmarlo.
 
-**Del proyecto original**
-- **Nuevo renderizado por tarjeta gráfica y motor actualizado** (gbarecomp /
-  recomp-ui de diciembre de 2026). Ahora hace falta una tarjeta gráfica con
-  OpenGL ES 3.
-- **Barra de vida**: ya no se rompe en las zonas donde el juego la mueve a
-  otros huecos de sprites (caminos del capítulo 3).
-- **Transparencias de sprites** corregidas en los márgenes de pantalla ancha.
-- **Calidad de audio**: la frecuencia elegida en el lanzador ya se aplica
-  (48 kHz por defecto).
-- **Diagnóstico de partida**: un registro corto de controles y estado que se
-  puede adjuntar a un informe de fallo. Activado por defecto; se apaga en
-  **Mods**.
-- **Nuevo mod opcional "Progress Cheats"** (apagado): estadísticas al máximo,
-  todos los objetos y todas las exposiciones. Se han quitado su "experiencia
-  máxima" y "todos los personajes": el menú de trucos ya tiene EXP máxima y
-  una versión más segura con los personajes de la historia, que deja las
-  fusiones con su temporizador.
-- **Pantalla ancha activada por defecto** en perfiles nuevos (la vista fiel
-  240x160 está a un clic en **Mods**).
+**Lanzador y ventana**
+- Lanzador en español al elegir **ES**, ahora también en los mods y los
+  controles.
+- **Arranque rápido** en los equipos donde Windows tardaba 40 segundos o más en
+  buscar mandos. Si tu mando genérico deja de aparecer, define la variable
+  `SDL_DIRECTINPUT_ENABLED=1`.
+- Imagen y letra nítidas con Windows al 125 %, 150 % o más. Antes se veían
+  borrosas.
+- El botón **ES** del idioma ya no queda cortado en el borde.
+- Si la ROM y `gba_bios.bin` están junto al juego, el lanzador las usa desde el
+  primer arranque.
+- El juego arranca desde carpetas con acentos, eñes u otros alfabetos, como
+  `C:\Users\José`. Antes se cerraba al abrirlo.
 
-**Arreglado en este fork durante la actualización**
-- La **traducción al español** y el **dump No-Intro** funcionan 100 %
-  compilados con el motor nuevo (de serie solo se fiaba de la ROM USA exacta
-  para el código que el juego copia a memoria y pasaba a modo lento).
-- **Los estados guardados de la v0.0.7 y la v0.0.8 siguen cargando** (F1-F9 y
-  autoguardado).
+**Imagen**
+- **Dos modos de color**, en el lanzador y en el menú del juego (Imagen →
+  Colores): **Emulador**, vivo, es el de serie; **GBA original** es más gris,
+  como la pantalla de la consola. El cambio es inmediato y se recuerda.
 
-**Se mantiene de este fork**: texto rápido, avance con Select, turbo con L,
-reproductor de música L+R, menús y HUD a los bordes, arte de portada
-(opcional), menú de trucos con multiplicadores y editor, menú Start+Select,
-arreglos de fusión y Semillas, lanzador EN/ES y cobertura estática al 100 %.
+**Pantalla ancha**
+- El paisaje continúa en los márgenes donde antes había negro: Camino de la
+  Serpiente, palacio de Enma, Ciudad del Oeste, instituto, Distrito Este 439,
+  campos de entrenamiento e Isla Papaya, entre otros. Se usan solo piezas del
+  propio mapa y la imagen 240x160 no cambia. `GBARECOMP_BF_SCENERY=0` lo apaga.
+- Al mover la vista ya no quedan casillas de un mapa anterior en los bordes.
 
-## Bugs conocidos
+**Partida**
+- Más código del juego compilado de antemano, con lo encontrado al recorrer la
+  historia hasta la nave de Babidi.
+- El avance con Select ya no se atasca en la escena de la colina ni en los
+  primeros diálogos a 240x160.
+- `GBARECOMP_BF_SHORTCUTS=0` apaga los atajos añadidos (texto con Select, turbo
+  con L y música con L+R) para jugar como en el cartucho.
 
-- Preview experimental: no se ha probado de forma exhaustiva todo el juego.
-  Haz copia de tus partidas.
+Los cambios de la v0.1.0 están en el [repositorio](https://github.com/novapowers0/DragonBallZBuusFuryRecomp#novedades).
+
+## What's new (English)
+
+**Rebuilt in-game menu (Start + Select)**
+- Its own look in the game's colours, crisp text at any window size, and seven
+  sections: Game, Display, Graphics, Audio, Difficulty, Cheats and Editor.
+- Switches, value bars and one line of help per option. Holding a direction
+  speeds up large values. It works the same with a pad, keyboard or mouse.
+- **In Spanish when you play the Spanish translation**, in English with the USA
+  ROMs.
+- Options that stay in your save say so. Quitting the game asks you to confirm.
+
+**Launcher and window**
+- The launcher is in Spanish when you pick **ES**, now including mods and
+  controls.
+- **Fast start** on PCs where Windows took 40 seconds or more to look for
+  controllers. If a generic pad stops showing up, set the variable
+  `SDL_DIRECTINPUT_ENABLED=1`.
+- Sharp picture and text with Windows scaling at 125 %, 150 % or more. They used
+  to look blurry.
+- The **ES** language button is no longer cut off at the edge.
+- If the ROM and `gba_bios.bin` are beside the game, the launcher uses them from
+  the first start.
+- The game starts from folders with accents or other alphabets, such as
+  `C:\Users\José`. It used to close at once.
+
+**Picture**
+- **Two colour modes**, in the launcher and in the in-game menu (Graphics →
+  Colors): **Emulator**, vivid, is the default; **Original GBA** is greyer, like
+  the console's own screen. The change is instant and remembered.
+
+**Widescreen**
+- Scenery now continues into margins that used to be black: Snake Way, King
+  Yemma's palace, West City, the high school, East District 439, the training
+  fields and Papaya Island, among others. It only borrows pieces of the same
+  map, and the 240x160 image does not change. `GBARECOMP_BF_SCENERY=0` turns it
+  off.
+- Tiles from a previous map no longer linger at the edges while the view moves.
+
+**Playing**
+- More of the game's code is compiled ahead of time, from walking the story up
+  to Babidi's ship.
+- Select auto-advance no longer gets stuck on the hillside scene or in the
+  first dialogues at 240x160.
+- `GBARECOMP_BF_SHORTCUTS=0` turns off the added shortcuts (Select text, L
+  turbo, L+R music) to play as on the cartridge.
+
+## Alcance y fallos conocidos
+
+**Hasta dónde está comprobado.** La historia se ha recorrido de forma
+automática, por tramos y en versiones de prueba, desde el principio hasta el
+interior de la nave de Babidi (capítulo 4), con guardados y recargas por el
+camino. De ahí a los créditos el juego usa
+el mismo motor, pero nadie ha certificado todavía una partida completa.
+**Guarda a menudo y conserva copia de tu `.sav`.** Si algo falla, abre una
+incidencia con el archivo más reciente de `diagnostics/replays/`.
+
 - Las cajas de texto de algunas cutscenes pueden presentar artefactos al
   ensanchar la vista (investigación en curso).
 - Los personajes compuestos (Goku montado, vehículos, etc.) pueden verse
   ligeramente desplazados; también ocurre a 240 px.
+
+**How far it has been checked.** The story has been played automatically, in
+stretches and on test builds, from the start to the inside of Babidi's ship
+(chapter 4), saving and reloading along the way. From there to the credits the game runs on the same engine, but nobody
+has certified a complete playthrough yet. **Save often and keep a copy of your
+`.sav`.** If something breaks, open an issue with the newest file in
+`diagnostics/replays/`.
 
 ## Legal
 

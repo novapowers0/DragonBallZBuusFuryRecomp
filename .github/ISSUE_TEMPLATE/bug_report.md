@@ -4,7 +4,7 @@ about: Something does not work as expected / Algo no funciona como debería
 labels: bug
 ---
 
-**Version / Versión** (e.g. v0.1.0):
+**Version / Versión** (e.g. v1.0.0):
 
 **ROM** (USA / No-Intro / Spanish translation · traducción española):
 

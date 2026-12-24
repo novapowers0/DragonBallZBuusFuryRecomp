@@ -12,7 +12,7 @@ código ARM original del juego se recompila estáticamente y se enlaza en un
 ejecutable autónomo con su propio launcher y sistema de mods. Es un port real,
 no un emulador.
 
-[![Versión](https://img.shields.io/badge/version-v0.1.0-blue?style=flat-square)](../../releases)
+[![Versión](https://img.shields.io/badge/version-v1.0.0-blue?style=flat-square)](../../releases)
 [![Plataforma](https://img.shields.io/badge/Plataforma-Windows%20x64-0078D6?style=flat-square)](../../releases)
 [![Licencia](https://img.shields.io/badge/licencia-PolyForm%20Noncommercial%201.0.0-lightgrey?style=flat-square)](LICENSE)
 [![Estrellas](https://img.shields.io/github/stars/novapowers0/DragonBallZBuusFuryRecomp?style=flat-square&color=yellow)](https://github.com/novapowers0/DragonBallZBuusFuryRecomp)
@@ -25,7 +25,7 @@ no un emulador.
 | **Plataforma** | Windows x64 |
 | **Motor** | Game Boy Advance (gbarecomp) |
 | **Género** | Action RPG |
-| **Versión** | v0.1.0 (preview) |
+| **Versión** | v1.0.0 |
 
 Copyright (c) 2026 **NovaPowers**. Publicado bajo la PolyForm Noncommercial
 License 1.0.0 (ver [`LICENSE`](LICENSE)).
@@ -36,7 +36,57 @@ License 1.0.0 (ver [`LICENSE`](LICENSE)).
 
 ---
 
-## Novedades (v0.1.0 · edición NovaPowers)
+## Novedades (v1.0.0 · edición NovaPowers)
+
+![Menú del juego](docs/menu-es.png)
+
+**Menú del juego rehecho (Start + Select)**
+- Diseño propio con los colores del juego, letra nítida a cualquier tamaño de
+  ventana y siete secciones: Partida, Pantalla, Imagen, Sonido, Dificultad,
+  Trucos y Editor.
+- Interruptores, barras con valor y una línea de ayuda por opción. Mantener
+  pulsada una dirección acelera los valores grandes. Funciona igual con mando,
+  teclado y ratón.
+- **En español si juegas con la traducción**, y en inglés con las ROM USA.
+- Las opciones que cambian la partida al guardar lo avisan. Salir del juego
+  pide confirmarlo.
+
+**Lanzador y ventana**
+- Lanzador en español al elegir **ES**, ahora también en los mods y los
+  controles.
+- **Arranque rápido** en los equipos donde Windows tardaba 40 segundos o más en
+  buscar mandos. Si tu mando genérico deja de aparecer, define la variable
+  `SDL_DIRECTINPUT_ENABLED=1`.
+- Imagen y letra nítidas con Windows al 125 %, 150 % o más. Antes se veían
+  borrosas.
+- El botón **ES** del idioma ya no queda cortado en el borde.
+- Si la ROM y `gba_bios.bin` están junto al juego, el lanzador las usa desde el
+  primer arranque.
+- El juego arranca desde carpetas con acentos, eñes u otros alfabetos, como
+  `C:\Users\José`. Antes se cerraba al abrirlo.
+
+**Imagen**
+- **Dos modos de color**, en el lanzador y en el menú del juego (Imagen →
+  Colores): **Emulador**, vivo, es el de serie; **GBA original** es más gris,
+  como la pantalla de la consola. El cambio es inmediato y se recuerda.
+
+**Pantalla ancha**
+- El paisaje continúa en los márgenes donde antes había negro: Camino de la
+  Serpiente, palacio de Enma, Ciudad del Oeste, instituto, Distrito Este 439,
+  campos de entrenamiento e Isla Papaya, entre otros. Se usan solo piezas del
+  propio mapa y la imagen 240x160 no cambia. `GBARECOMP_BF_SCENERY=0` lo apaga.
+- Al mover la vista ya no quedan casillas de un mapa anterior en los bordes.
+
+**Partida**
+- Más código del juego compilado de antemano, con lo encontrado al recorrer la
+  historia hasta la nave de Babidi.
+- El avance con Select ya no se atasca en la escena de la colina ni en los
+  primeros diálogos a 240x160.
+- `GBARECOMP_BF_SHORTCUTS=0` apaga los atajos añadidos (texto con Select, turbo
+  con L y música con L+R) para jugar como en el cartucho.
+
+<details>
+<summary>Novedades de la v0.1.0</summary>
 
 Esta versión se pone al día con el proyecto original
 ([mstan/DragonBallZBuusFuryRecomp](https://github.com/mstan/DragonBallZBuusFuryRecomp)
@@ -76,6 +126,8 @@ reproductor de música L+R, menús y HUD a los bordes, arte de portada
 (opcional), menú de trucos con multiplicadores y editor, menú Start+Select,
 arreglos de fusión y Semillas, lanzador EN/ES y cobertura estática al 100 %.
 
+</details>
+
 ## Lo más destacado
 
 - **Pantalla ancha adaptativa** (mod opcional): revela mundo autoría real en los
@@ -91,7 +143,7 @@ arreglos de fusión y Semillas, lanzador EN/ES y cobertura estática al 100 %.
 - **Menú in-game con Start + Select**: abre herramientas, cheats y editor sin
   salir del juego.
 - **Arranque rápido**: salta la intro del BIOS (reversible).
-- **Cinco perfiles de color de pantalla**: Raw, Unlit, Frontlit, Backlit y Classic.
+- **Dos modos de color**: Emulador (vivo) y GBA original (más gris).
 - **Launcher EN/ES** con carátula española cuando se detecta la traducción.
 - **Audio corregido** (el crujido constante del mezclador original) y audio
   multijugador a la frecuencia real del mezclador.
@@ -119,10 +171,13 @@ arreglos de fusión y Semillas, lanzador EN/ES y cobertura estática al 100 %.
 
 ## Estado
 
-Preview **experimental**. La versión USA arranca, pasa la secuencia de atracción
-y entra en gameplay; la validación estricta cubre atracción, gameplay y
-recorridos sin instrucciones interpretadas ni dispatch misses. No se ha probado
-de forma exhaustiva todo el juego, así que **haz copia de tus partidas**.
+**Hasta dónde está comprobado.** La historia se ha recorrido de forma
+automática, por tramos y en versiones de prueba, desde el principio hasta el
+interior de la nave de Babidi (capítulo 4), con guardados y recargas por el
+camino. De ahí a los créditos el juego usa
+el mismo motor, pero nadie ha certificado todavía una partida completa.
+**Guarda a menudo y conserva copia de tu `.sav`.** Si algo falla, abre una
+incidencia con el archivo más reciente de `diagnostics/replays/`.
 
 ## Inicio rápido
 
@@ -150,9 +205,10 @@ Se activa o desactiva en la página **Mods** del lanzador.
 | Control GBA | Teclado |
 |---|---|
 | D-Pad | Flechas |
-| A / B | Z / X |
+| A / B | X / Z |
 | Start | Enter |
-| Select | Backspace |
+| Select | Right Shift |
+| L / R | C / V |
 
 - **Shift+F1–F9**: guardar estado · **F1–F9**: cargar estado.
 - **Avance rápido** y **rebobinado**: desde el menú de herramientas del juego.
@@ -185,6 +241,8 @@ copyright, las partidas y el output de build quedan **locales y nunca se suben**
 > copyright); el launcher compila igual sin ella.
 
 ## Verificación
+
+La [guía de pruebas](tools/PRUEBAS.md) explica cómo validar los márgenes, el HUD y el guardado. Las cifras siguientes son históricas y describen solo los recorridos ensayados.
 
 `tools/regression_check.ps1` activa el mod de pantalla ancha, ejecuta el juego
 sin ventana a 480 px y a 240 px desde los mismos estados, y comprueba que la
