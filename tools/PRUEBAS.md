@@ -190,7 +190,7 @@ En el paquete SDL3 se puede cargar el estado final de la ruta de 7570 fotogramas
 Usar una carpeta de salida nueva por ROM y ejecución. El ejecutable SDL2 necesita sus bibliotecas y el manifiesto panorámico al lado. El paquete SDL3 es opcional. Se trabaja en copias privadas, con atajos de juego desactivados en SDL2.
 
 ```powershell
-python -B github/tools/first_save.py --exe DragonBallZBuusFuryRecomp-Panorama.exe --config recomp-src/game.toml --rom copia.gba --bios gba_bios.bin --output pruebas-capitulo --training --package NovaPowers-pruebas-locales
+python -B github/tools/first_save.py --exe DragonBallZBuusFuryRecomp-Panorama.exe --config recomp-src/game.toml --rom copia.gba --bios gba_bios.bin --output pruebas-capitulo --training --package github/release-stage/DragonBallZBuusFuryRecomp-usa-windows-x64-v1.0.0
 ```
 
 La ruta parte sin partida, guarda en la mansión a los 16 649 fotogramas y vuelve a entrar desde el título en 1050. La EEPROM debe medir 8192 bytes y conservarse idéntica al recargar. Se comprueban los píxeles completos del destino, las entradas, la huella del estado y la ejecución sin instrucciones interpretadas. Para revisar una pareja anterior se puede añadir `--audit-pair pruebas-capitulo/save pruebas-capitulo/restart` y cambiar la salida. El ejecutable, la configuración y la ROM tienen que coincidir.
